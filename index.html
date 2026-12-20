@@ -91,8 +91,19 @@
           <!-- Populated dynamically via JS -->
         </nav>
 
-        <!-- Right Controls: Instant Search + Edit Toggle + Add Card + Export -->
+        <!-- Right Controls: Live Sync Status + Instant Search + Edit Toggle + Add Card + Category + Sync -->
         <div class="flex flex-wrap items-center gap-2">
+          <!-- Live GitHub Auto-Sync Status Pill -->
+          <button
+            id="sync-status-pill"
+            type="button"
+            title="Click to configure 1-Click GitHub Auto-Sync"
+            class="inline-flex items-center gap-1.5 rounded-full border border-emerald-800/80 bg-[#13291d] px-2.5 py-1 text-[11px] font-semibold text-emerald-300/85 transition hover:border-emerald-500 hover:text-white"
+          >
+            <span id="sync-status-dot" class="h-2 w-2 rounded-full bg-slate-400"></span>
+            <span id="sync-status-text">Setup Auto-Sync</span>
+          </button>
+
           <!-- Instant Filter Input -->
           <div class="relative">
             <svg class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-emerald-300/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -154,11 +165,11 @@
             <span>Category</span>
           </button>
 
-          <!-- GitHub Config Export Button -->
+          <!-- GitHub Config Export / Token Setup Button -->
           <button
             id="open-export-modal-btn"
             type="button"
-            title="Sync via folder file or copy config for GitHub"
+            title="Configure GitHub Auto-Sync or manual backup"
             class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700/80 bg-[#163123] px-2.5 py-1.5 text-xs font-medium text-emerald-100 transition hover:border-emerald-500 hover:bg-[#1e422f]"
           >
             <svg class="h-3.5 w-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -174,15 +185,15 @@
 
   <!-- Main Content Container -->
   <main class="mx-auto max-w-[1440px] px-4 py-4 sm:px-6">
-    <!-- Local Changes Notice Banner (Shown when unsaved local edits exist) -->
+    <!-- Local Changes Notice Banner (Only shown when Auto-Sync is NOT connected and local edits exist) -->
     <div id="local-changes-banner" class="mb-3 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/30 bg-amber-950/50 px-3.5 py-2 text-xs text-amber-200">
       <div class="flex items-center gap-2">
         <span class="inline-block h-2 w-2 rounded-full bg-amber-400"></span>
-        <span>You have local browser changes. Click <strong>GitHub / Sync</strong> to save a backup file to your <strong>Desktop Shortcut Project</strong> folder or update GitHub.</span>
+        <span>You have local browser changes. Click <strong>GitHub / Sync</strong> to connect your token for automatic cross-device sync.</span>
       </div>
       <div class="flex items-center gap-2">
         <button id="banner-export-btn" type="button" class="rounded-md bg-amber-400/20 px-2.5 py-1 font-semibold text-amber-100 hover:bg-amber-400/30">
-          Sync / Backup Now
+          Connect Auto-Sync
         </button>
         <button id="reset-local-btn" type="button" class="rounded-md px-2 py-1 text-amber-300/80 hover:bg-amber-900/50 hover:text-amber-100">
           Reset to Default
@@ -333,7 +344,7 @@
     </div>
   </div>
 
-  <!-- CONFIRM DELETE MODAL (Replaces browser confirm() cleanly) -->
+  <!-- CONFIRM DELETE MODAL -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="w-full max-w-sm rounded-2xl border border-rose-500/40 bg-[#14241c] p-5 text-emerald-50 shadow-2xl">
       <div class="flex items-start gap-3">
@@ -360,9 +371,9 @@
 
   <!-- GITHUB SYNC / EXPORT MODAL -->
   <div id="export-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-lg rounded-2xl border border-emerald-700/60 bg-[#12261b] p-5 text-emerald-50 shadow-2xl">
+    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-emerald-700/60 bg-[#12261b] p-5 text-emerald-50 shadow-2xl">
       <div class="flex items-center justify-between border-b border-emerald-800/70 pb-3">
-        <h2 class="text-base font-bold text-white">Sync Across Devices</h2>
+        <h2 class="text-base font-bold text-white">1-Click GitHub Auto-Sync & Backup</h2>
         <button id="close-export-modal-btn" type="button" class="rounded-lg p-1 text-emerald-300/70 hover:bg-emerald-900/60 hover:text-white">
           <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
@@ -370,51 +381,77 @@
         </button>
       </div>
 
-      <!-- Option 1: Folder Sync File (For Dropbox / Google Drive "Desktop Shortcut Project" folder) -->
-      <div class="mt-3.5 rounded-xl border border-emerald-600/40 bg-[#0d1c14] p-3.5">
+      <!-- PRIMARY: 1-Click GitHub Auto-Sync Setup -->
+      <div class="mt-3.5 rounded-xl border border-emerald-400/50 bg-[#0c1c13] p-3.5 shadow-inner">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Option 1: Desktop Shortcut Project Folder Sync</h3>
-          <span class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">Fastest</span>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">1-Click GitHub Auto-Sync</h3>
+          <span id="modal-sync-badge" class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">Ready</span>
         </div>
         <p class="mt-1 text-xs leading-relaxed text-emerald-200/80">
-          Save <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">launchpad-sync.json</code> into your synced <strong>Desktop Shortcut Project</strong> folder (Dropbox / OneDrive / Google Drive). On your desktop, click <strong>Load Sync File</strong> to pull in your latest cards immediately.
+          Paste your <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">github_pat_...</code> token once per device. Every card or category change will automatically push straight to <strong class="text-white">mberggren241/Launchpad</strong> and sync across all your devices.
         </p>
-        <div class="mt-3 flex flex-wrap items-center gap-2">
-          <button id="save-sync-file-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-emerald-950 shadow-sm hover:bg-emerald-400">
-            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            <span>Save Sync File to Folder</span>
+
+        <div class="mt-3 space-y-2">
+          <label for="gh-token-input" class="block text-[11px] font-semibold text-emerald-200">GitHub Personal Access Token (Saved locally in this browser only)</label>
+          <div class="flex gap-2">
+            <input
+              id="gh-token-input"
+              type="password"
+              placeholder="github_pat_..."
+              autocomplete="off"
+              class="min-w-0 flex-1 rounded-xl border border-emerald-700/70 bg-[#08130d] px-3 py-2 font-mono text-xs text-white placeholder-emerald-500/40 outline-none focus:border-emerald-400"
+            />
+            <button id="save-gh-token-btn" type="button" class="shrink-0 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-emerald-950 shadow-sm hover:bg-emerald-400">
+              Connect & Sync
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button id="pull-from-gh-btn" type="button" class="inline-flex items-center gap-1 rounded-lg border border-emerald-600/60 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-200 hover:bg-emerald-500/25">
+              <span>↻ Pull Latest from GitHub Now</span>
+            </button>
+            <button id="disconnect-gh-btn" type="button" class="hidden text-[11px] font-semibold text-rose-300/80 hover:text-rose-200">
+              Disconnect Token
+            </button>
+          </div>
+          <p id="gh-sync-detail" class="text-[11px] text-emerald-300/80"></p>
+        </div>
+      </div>
+
+      <!-- Option 2: Folder Sync File -->
+      <div class="mt-3.5 rounded-xl border border-emerald-700/40 bg-[#0d1c14] p-3.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Backup: Local JSON File Sync</h3>
+        </div>
+        <p class="mt-1 text-xs leading-relaxed text-emerald-200/80">
+          Save or load a local <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">launchpad-sync.json</code> backup file anytime.
+        </p>
+        <div class="mt-2.5 flex flex-wrap items-center gap-2">
+          <button id="save-sync-file-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25">
+            <span>Save Sync File</span>
           </button>
-          <button id="load-sync-file-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25">
-            <svg class="h-3.5 w-3.5 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
+          <button id="load-sync-file-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25">
             <span>Load Sync File</span>
           </button>
           <input id="sync-file-input" type="file" accept=".json,.txt,application/json" class="hidden" />
         </div>
       </div>
 
-      <!-- Option 2: GitHub Code Snippet -->
-      <div class="mt-3.5">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Option 2: Update GitHub Master Code</h3>
-        <p class="mt-1 text-xs leading-relaxed text-emerald-200/80">
-          Or copy the updated block below and replace <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">DEFAULT_CATEGORIES</code> and <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">DEFAULT_SITE_DATA</code> in your GitHub <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">index.html</code> file.
-        </p>
-        <textarea id="export-code-area" readonly rows="5" class="mt-2 w-full rounded-xl border border-emerald-700/70 bg-[#0b1811] p-2.5 font-mono text-[11px] text-emerald-200 outline-none focus:border-emerald-400"></textarea>
-      </div>
+      <!-- Option 3: Manual GitHub Code Snippet -->
+      <details class="mt-3 rounded-xl border border-emerald-800/50 bg-[#0d1c14]/70 p-3">
+        <summary class="cursor-pointer text-xs font-bold uppercase tracking-wider text-emerald-300/90">Manual Config Code (Advanced)</summary>
+        <textarea id="export-code-area" readonly rows="4" class="mt-2 w-full rounded-xl border border-emerald-700/70 bg-[#0b1811] p-2.5 font-mono text-[11px] text-emerald-200 outline-none focus:border-emerald-400"></textarea>
+        <div class="mt-2 flex justify-end">
+          <button id="copy-export-code-btn" type="button" class="rounded-xl border border-emerald-500/50 bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-200 hover:bg-emerald-500/30">
+            Copy Config Code
+          </button>
+        </div>
+      </details>
 
       <div class="mt-3 flex items-center justify-between gap-2 border-t border-emerald-800/70 pt-3">
         <span id="copy-feedback" class="text-xs font-semibold text-emerald-400"></span>
-        <div class="flex items-center gap-2">
-          <button id="done-export-modal-btn" type="button" class="rounded-xl border border-emerald-700/70 px-3.5 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/50">
-            Close
-          </button>
-          <button id="copy-export-code-btn" type="button" class="rounded-xl bg-emerald-500/20 border border-emerald-500/50 px-3.5 py-1.5 text-xs font-bold text-emerald-200 hover:bg-emerald-500/30">
-            Copy GitHub Code
-          </button>
-        </div>
+        <button id="done-export-modal-btn" type="button" class="rounded-xl border border-emerald-700/70 px-3.5 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/50">
+          Close
+        </button>
       </div>
     </div>
   </div>
@@ -426,7 +463,7 @@
 
   <script>
     // =========================================================================
-    // 1. MASTER SITE CONFIGURATION (Paste exported updates here on GitHub)
+    // 1. MASTER SITE CONFIGURATION (Auto-updated by 1-Click GitHub Sync)
     // =========================================================================
     const DEFAULT_CATEGORIES = [
       {
@@ -637,9 +674,262 @@
 
     const STORAGE_KEY = 'launchpad_placards_v1';
     const CATEGORIES_STORAGE_KEY = 'launchpad_categories_v1';
+    const GH_TOKEN_STORAGE_KEY = 'launchpad_gh_token_v1';
+
+    // GitHub Repository Coordinates
+    const GH_OWNER = 'mberggren241';
+    const GH_REPO = 'Launchpad';
+    const GH_FILE_PATH = 'index.html';
+    const GH_BRANCH = 'main';
 
     // =========================================================================
-    // 2. APPLICATION STATE
+    // 2. GITHUB 1-CLICK AUTO-SYNC ENGINE
+    // =========================================================================
+    let isSyncingToGitHub = false;
+    let pendingGitHubSync = false;
+    let syncDebounceTimer = null;
+
+    function getGitHubToken() {
+      try {
+        return localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '';
+      } catch {
+        return '';
+      }
+    }
+
+    function setGitHubToken(token) {
+      try {
+        if (token) {
+          localStorage.setItem(GH_TOKEN_STORAGE_KEY, token.trim());
+        } else {
+          localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+        }
+      } catch (e) {
+        console.warn('Could not save token:', e);
+      }
+    }
+
+    function setSyncPillState(state, label) {
+      const dot = document.getElementById('sync-status-dot');
+      const text = document.getElementById('sync-status-text');
+      const badge = document.getElementById('modal-sync-badge');
+      if (!dot || !text) return;
+
+      text.textContent = label;
+      if (badge) badge.textContent = label;
+
+      dot.className = 'h-2 w-2 rounded-full';
+      if (state === 'synced') {
+        dot.classList.add('bg-emerald-400');
+      } else if (state === 'syncing') {
+        dot.classList.add('bg-amber-400', 'animate-pulse');
+      } else if (state === 'error') {
+        dot.classList.add('bg-rose-500');
+      } else {
+        dot.classList.add('bg-slate-400');
+      }
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    function extractConfigArraysFromHtml(htmlText) {
+      const catMatch = htmlText.match(/const DEFAULT_CATEGORIES\s*=\s*(\[[\s\S]*?\]);\s*\n\s*const DEFAULT_SITE_DATA/);
+      const siteMatch = htmlText.match(/const DEFAULT_SITE_DATA\s*=\s*(\[[\s\S]*?\]);\s*\n\s*const BADGE_COLORS/);
+      if (!catMatch || !siteMatch) return null;
+      try {
+        const parsedCats = JSON.parse(catMatch[1]);
+        const parsedSites = JSON.parse(siteMatch[1]);
+        if (Array.isArray(parsedCats) && Array.isArray(parsedSites)) {
+          return { categories: parsedCats, siteData: parsedSites };
+        }
+      } catch (e) {
+        console.warn('Could not parse arrays from remote HTML:', e);
+      }
+      return null;
+    }
+
+    function replaceConfigArraysInHtml(htmlText, newCats, newSites) {
+      const formattedCats = JSON.stringify(newCats, null, 6);
+      const formattedSites = JSON.stringify(newSites, null, 6);
+      const replacementBlock = `const DEFAULT_CATEGORIES = ${formattedCats};\n\n    const DEFAULT_SITE_DATA = ${formattedSites};`;
+      const pattern = /const DEFAULT_CATEGORIES\s*=\s*\[[\s\S]*?\];\s*\n\s*const DEFAULT_SITE_DATA\s*=\s*\[[\s\S]*?\];/;
+      if (!pattern.test(htmlText)) {
+        throw new Error('Could not locate DEFAULT_CATEGORIES / DEFAULT_SITE_DATA in index.html');
+      }
+      return htmlText.replace(pattern, replacementBlock);
+    }
+
+    async function fetchRemoteGitHubFile(token) {
+      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE_PATH}?ref=${GH_BRANCH}&t=${Date.now()}`;
+      const headers = {
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+      const res = await fetch(apiUrl, { headers, cache: 'no-store' });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.message || `GitHub HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      return {
+        sha: data.sha,
+        html: base64ToUtf8(data.content)
+      };
+    }
+
+    async function pushChangesToGitHub(isManualVerify = false) {
+      const token = getGitHubToken();
+      if (!token) {
+        setSyncPillState('unconfigured', 'Setup Auto-Sync');
+        return false;
+      }
+
+      if (isSyncingToGitHub) {
+        pendingGitHubSync = true;
+        return false;
+      }
+
+      isSyncingToGitHub = true;
+      setSyncPillState('syncing', 'Syncing...');
+
+      try {
+        // 1. Fetch latest index.html + SHA from GitHub so we never overwrite or conflict
+        const remote = await fetchRemoteGitHubFile(token);
+        const updatedHtml = replaceConfigArraysInHtml(remote.html, categories, siteData);
+
+        // If remote already matches local state, no new commit needed
+        if (updatedHtml === remote.html) {
+          localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(categories));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+          setSyncPillState('synced', 'Synced ✓');
+          updateLocalBannerVisibility();
+          if (isManualVerify) showToast('Connected & already up to date!');
+          return true;
+        }
+
+        // 2. Commit updated index.html back to GitHub
+        const putUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE_PATH}`;
+        const putRes = await fetch(putUrl, {
+          method: 'PUT',
+          headers: {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          },
+          body: JSON.stringify({
+            message: 'Auto-sync Launchpad cards & categories',
+            content: utf8ToBase64(updatedHtml),
+            sha: remote.sha,
+            branch: GH_BRANCH
+          })
+        });
+
+        if (!putRes.ok) {
+          const errBody = await putRes.json().catch(() => ({}));
+          throw new Error(errBody.message || `Commit failed (${putRes.status})`);
+        }
+
+        setSyncPillState('synced', 'Synced ✓');
+        updateLocalBannerVisibility();
+        const detailEl = document.getElementById('gh-sync-detail');
+        if (detailEl) {
+          detailEl.textContent = `Last synced to GitHub at ${new Date().toLocaleTimeString()}`;
+        }
+        if (isManualVerify) {
+          showToast('Connected & synced to GitHub!');
+        }
+        return true;
+      } catch (err) {
+        console.error('GitHub Auto-Sync error:', err);
+        setSyncPillState('error', 'Sync Error');
+        const detailEl = document.getElementById('gh-sync-detail');
+        if (detailEl) {
+          detailEl.textContent = `Sync error: ${err.message}`;
+        }
+        showToast(`GitHub sync failed: ${err.message}`);
+        return false;
+      } finally {
+        isSyncingToGitHub = false;
+        if (pendingGitHubSync) {
+          pendingGitHubSync = false;
+          scheduleGitHubSync();
+        }
+      }
+    }
+
+    function scheduleGitHubSync() {
+      if (!getGitHubToken()) return;
+      setSyncPillState('syncing', 'Saving...');
+      clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = setTimeout(() => {
+        pushChangesToGitHub(false);
+      }, 650);
+    }
+
+    async function pullLatestFromGitHub(silent = false) {
+      const token = getGitHubToken();
+      if (!token) return;
+      if (isSyncingToGitHub) return;
+
+      try {
+        if (!silent) setSyncPillState('syncing', 'Checking...');
+        const remote = await fetchRemoteGitHubFile(token);
+        const extracted = extractConfigArraysFromHtml(remote.html);
+        if (!extracted) return;
+
+        const remoteCatsStr = JSON.stringify(extracted.categories);
+        const remoteSitesStr = JSON.stringify(extracted.siteData);
+        const localCatsStr = JSON.stringify(categories);
+        const localSitesStr = JSON.stringify(siteData);
+
+        if (remoteCatsStr !== localCatsStr || remoteSitesStr !== localSitesStr) {
+          categories = extracted.categories;
+          siteData = extracted.siteData;
+          localStorage.setItem(CATEGORIES_STORAGE_KEY, remoteCatsStr);
+          localStorage.setItem(STORAGE_KEY, remoteSitesStr);
+
+          if (!categories.some(c => c.id === activeCategory)) {
+            activeCategory = 'all';
+          }
+          renderCategorySelectOptions();
+          renderFooterHashTip();
+          renderNav();
+          renderDashboard();
+          if (!silent) showToast('Updated from GitHub!');
+        }
+        setSyncPillState('synced', 'Synced ✓');
+        updateLocalBannerVisibility();
+      } catch (err) {
+        console.warn('Pull from GitHub skipped/failed:', err);
+        if (!silent) {
+          setSyncPillState('error', 'Sync Error');
+          showToast(`Pull failed: ${err.message}`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE
     // =========================================================================
     let categories = loadCategories();
     let siteData = loadSiteData();
@@ -668,6 +958,7 @@
         localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(categories));
         isBannerDismissed = false;
         updateLocalBannerVisibility();
+        scheduleGitHubSync();
       } catch (e) {
         console.warn('Could not write categories to localStorage:', e);
       }
@@ -691,12 +982,15 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
         isBannerDismissed = false;
         updateLocalBannerVisibility();
+        scheduleGitHubSync();
       } catch (e) {
         console.warn('Could not write localStorage:', e);
       }
     }
 
     function hasLocalModifications() {
+      // If Auto-Sync token is connected, GitHub stays in sync automatically so hide the amber warning
+      if (getGitHubToken()) return false;
       return (
         JSON.stringify(siteData) !== JSON.stringify(DEFAULT_SITE_DATA) ||
         JSON.stringify(categories) !== JSON.stringify(DEFAULT_CATEGORIES)
@@ -715,7 +1009,7 @@
     }
 
     // =========================================================================
-    // 3. URL HASH ROUTING (#financial, #work, #golf, #shopping)
+    // 4. URL HASH ROUTING (#financial, #work, #golf, #shopping)
     // =========================================================================
     function getCategoryFromHash() {
       const rawHash = window.location.hash.replace('#', '').trim().toLowerCase();
@@ -747,7 +1041,7 @@
     });
 
     // =========================================================================
-    // 4. HELPERS (Domain extraction, Monogram, Favicon Fallback)
+    // 5. HELPERS (Domain extraction, Monogram, Favicon Fallback)
     // =========================================================================
     function extractDomain(url) {
       try {
@@ -781,11 +1075,11 @@
       toast._timer = setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-4');
         toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
+      }, 2600);
     }
 
     // =========================================================================
-    // 5. RENDERING NAVIGATION & COMPACT PLACARDS
+    // 6. RENDERING NAVIGATION & COMPACT PLACARDS
     // =========================================================================
     function renderCategorySelectOptions() {
       const select = document.getElementById('card-category');
@@ -886,7 +1180,7 @@
       if (!cardObj) return;
       openConfirmModal(
         `Delete "${cardObj.title}"?`,
-        `Remove this placard from your dashboard? You can restore defaults anytime if needed.`,
+        `Remove this placard from your dashboard?`,
         () => {
           siteData = siteData.filter(item => item.id !== targetId);
           saveSiteData();
@@ -921,7 +1215,6 @@
         });
 
         if (items.length === 0) {
-          // If viewing a newly created empty category directly, show a helpful prompt
           if (activeCategory === cat.id && !query) {
             return `
               <section aria-label="${escapeHtml(cat.label)}">
@@ -979,7 +1272,6 @@
                 draggable="false"
                 class="placard-card flex h-[72px] items-center gap-3 px-3 py-2 no-underline"
               >
-                <!-- Subtle Drag Handle Indicator (Appears on hover when reordering is active) -->
                 ${canDrag ? `
                   <div
                     title="Drag to reorder within ${escapeHtml(cat.label)}"
@@ -996,7 +1288,6 @@
                   </div>
                 ` : ''}
 
-                <!-- Left Color-Coded Brand Badge with Auto-Favicon + Monogram Fallback -->
                 <div
                   class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold tracking-tight text-white shadow-inner"
                   style="background-color: ${escapeHtml(item.color || '#15803d')};"
@@ -1013,7 +1304,6 @@
                   />
                 </div>
 
-                <!-- Right Text Stack (Compact Golf Scorecard Placard Style) -->
                 <div class="min-w-0 flex-1">
                   <div class="truncate text-[14px] font-bold leading-tight text-slate-900 group-hover:text-emerald-900">
                     ${escapeHtml(item.title)}
@@ -1027,7 +1317,6 @@
                 </div>
               </a>
 
-              <!-- Edit / Delete Controls (Visible when Edit Mode is active) -->
               <div class="${isEditMode ? 'flex' : 'hidden'} absolute right-2 top-1/2 -translate-y-1/2 items-center gap-1 rounded-lg bg-slate-900/90 p-1 shadow-md">
                 <button
                   type="button"
@@ -1056,7 +1345,6 @@
 
         return `
           <section aria-label="${escapeHtml(cat.label)}">
-            <!-- Scorecard-Style Section Header Pill -->
             <div class="category-banner mb-2.5 flex items-center justify-between px-3.5 py-2">
               <div class="flex items-center gap-2">
                 <span class="text-sm">${cat.icon}</span>
@@ -1080,7 +1368,6 @@
               </div>
             </div>
 
-            <!-- Compact Multi-Column Grid (Fits ~20 placards on a Surface Pro screen) -->
             <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               ${cardsHtml}
             </div>
@@ -1097,7 +1384,6 @@
         emptyState.classList.add('hidden');
       }
 
-      // Bind Category Banner Delete handlers
       container.querySelectorAll('.banner-del-cat-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
@@ -1106,7 +1392,6 @@
         });
       });
 
-      // Bind Edit & Delete handlers
       container.querySelectorAll('.edit-card-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
@@ -1123,7 +1408,6 @@
         });
       });
 
-      // Bind Drag & Drop + Touch Reorder within the same category
       if (!query) {
         bindPlacardDragAndDrop(container);
       }
@@ -1150,7 +1434,6 @@
       const wrappers = container.querySelectorAll('.placard-wrapper');
 
       wrappers.forEach(wrapper => {
-        // Desktop HTML5 Drag & Drop
         wrapper.addEventListener('dragstart', (e) => {
           draggedCardId = wrapper.dataset.cardId;
           draggedCardCategory = wrapper.dataset.cardCat;
@@ -1188,7 +1471,6 @@
           }
         });
 
-        // Surface Pro / Touchscreen Drag via Handle
         const handle = wrapper.querySelector('.drag-handle');
         if (handle) {
           let touchSourceId = null;
@@ -1241,7 +1523,7 @@
     }
 
     // =========================================================================
-    // 6. MODAL & FORM LOGIC (+ Add Card, Edit Card, Export for GitHub)
+    // 7. MODAL & FORM LOGIC (+ Add Card, Edit Card, Auto-Sync & Export)
     // =========================================================================
     function renderColorSwatches(selectedColor) {
       const container = document.getElementById('color-swatches');
@@ -1387,6 +1669,19 @@
       const modal = document.getElementById('export-modal');
       const codeArea = document.getElementById('export-code-area');
       const feedback = document.getElementById('copy-feedback');
+      const tokenInput = document.getElementById('gh-token-input');
+      const disconnectBtn = document.getElementById('disconnect-gh-btn');
+      const detailEl = document.getElementById('gh-sync-detail');
+
+      const existingToken = getGitHubToken();
+      tokenInput.value = existingToken;
+      if (existingToken) {
+        disconnectBtn.classList.remove('hidden');
+        detailEl.textContent = 'Connected to mberggren241/Launchpad. Changes save automatically.';
+      } else {
+        disconnectBtn.classList.add('hidden');
+        detailEl.textContent = 'Not connected yet on this device.';
+      }
 
       const formattedCats = JSON.stringify(categories, null, 6);
       const formattedSites = JSON.stringify(siteData, null, 6);
@@ -1406,7 +1701,7 @@
     }
 
     // =========================================================================
-    // 7. EVENT LISTENERS & INITIALIZATION
+    // 8. EVENT LISTENERS & INITIALIZATION
     // =========================================================================
     document.getElementById('card-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1445,7 +1740,6 @@
       closeCardModal();
     });
 
-    // Live hash preview & submit for + Category Modal
     document.getElementById('new-cat-label').addEventListener('input', (e) => {
       const slug = slugifyCategory(e.target.value);
       document.getElementById('new-cat-hash-preview').textContent = '#' + slug;
@@ -1471,6 +1765,40 @@
       setCategory(uniqueId);
       closeCatModal();
       showToast(`Category "${label}" (#${uniqueId}) created`);
+    });
+
+    // GitHub Token Connect / Pull / Disconnect Handlers
+    document.getElementById('save-gh-token-btn').addEventListener('click', async () => {
+      const rawVal = document.getElementById('gh-token-input').value.trim();
+      if (!rawVal) {
+        document.getElementById('gh-sync-detail').textContent = 'Please paste your github_pat_... token first.';
+        return;
+      }
+      setGitHubToken(rawVal);
+      document.getElementById('disconnect-gh-btn').classList.remove('hidden');
+      await pushChangesToGitHub(true);
+    });
+
+    document.getElementById('pull-from-gh-btn').addEventListener('click', async () => {
+      const rawVal = document.getElementById('gh-token-input').value.trim();
+      if (rawVal && !getGitHubToken()) {
+        setGitHubToken(rawVal);
+      }
+      if (!getGitHubToken()) {
+        document.getElementById('gh-sync-detail').textContent = 'Paste your token above first so we can fetch the latest GitHub commit.';
+        return;
+      }
+      await pullLatestFromGitHub(false);
+    });
+
+    document.getElementById('disconnect-gh-btn').addEventListener('click', () => {
+      setGitHubToken('');
+      document.getElementById('gh-token-input').value = '';
+      document.getElementById('disconnect-gh-btn').classList.add('hidden');
+      document.getElementById('gh-sync-detail').textContent = 'Disconnected on this browser.';
+      setSyncPillState('unconfigured', 'Setup Auto-Sync');
+      updateLocalBannerVisibility();
+      showToast('Auto-sync token removed from this device');
     });
 
     // Search Input & "/" Keyboard Shortcut
@@ -1533,11 +1861,12 @@
     document.getElementById('cancel-cat-modal-btn').addEventListener('click', closeCatModal);
 
     document.getElementById('open-export-modal-btn').addEventListener('click', openExportModal);
+    document.getElementById('sync-status-pill').addEventListener('click', openExportModal);
     document.getElementById('banner-export-btn').addEventListener('click', openExportModal);
     document.getElementById('close-export-modal-btn').addEventListener('click', closeExportModal);
     document.getElementById('done-export-modal-btn').addEventListener('click', closeExportModal);
 
-    // Save Sync File to "Desktop Shortcut Project" folder
+    // Save Sync File
     document.getElementById('save-sync-file-btn').addEventListener('click', async () => {
       const payload = JSON.stringify({
         exportedAt: new Date().toISOString(),
@@ -1545,7 +1874,6 @@
         siteData
       }, null, 2);
 
-      // Use Chrome's native Save File Picker when supported (lets you pick Desktop Shortcut Project directly)
       if (window.showSaveFilePicker) {
         try {
           const handle = await window.showSaveFilePicker({
@@ -1558,12 +1886,11 @@
           const writable = await handle.createWritable();
           await writable.write(payload);
           await writable.close();
-          document.getElementById('copy-feedback').textContent = 'Saved launchpad-sync.json to folder!';
-          showToast('Sync file saved to folder!');
+          document.getElementById('copy-feedback').textContent = 'Saved launchpad-sync.json!';
+          showToast('Sync file saved!');
           return;
         } catch (err) {
-          if (err.name === 'AbortError') return; // User closed picker
-          // Fall back to standard download if blocked in sandboxed iframe
+          if (err.name === 'AbortError') return;
         }
       }
 
@@ -1580,7 +1907,7 @@
       showToast('Sync file downloaded!');
     });
 
-    // Load Sync File on Desktop
+    // Load Sync File
     const syncFileInput = document.getElementById('sync-file-input');
     document.getElementById('load-sync-file-btn').addEventListener('click', () => {
       syncFileInput.value = '';
@@ -1634,13 +1961,11 @@
       closeConfirmModal();
     });
 
-    // Dismiss Banner
     document.getElementById('dismiss-banner-btn').addEventListener('click', () => {
       isBannerDismissed = true;
       updateLocalBannerVisibility();
     });
 
-    // Reset Local Changes
     document.getElementById('reset-local-btn').addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(CATEGORIES_STORAGE_KEY);
@@ -1663,7 +1988,21 @@
       setCategory('all');
     });
 
+    // Auto-pull fresh updates when returning to this browser tab
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && getGitHubToken()) {
+        pullLatestFromGitHub(true);
+      }
+    });
+
     // Initial Boot
+    if (getGitHubToken()) {
+      setSyncPillState('synced', 'Synced ✓');
+      pullLatestFromGitHub(true);
+    } else {
+      setSyncPillState('unconfigured', 'Setup Auto-Sync');
+    }
+
     updateLocalBannerVisibility();
     renderCategorySelectOptions();
     renderFooterHashTip();
