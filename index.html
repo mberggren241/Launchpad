@@ -1,3 +1,6541 @@
+Gemini
+Agent
+New
+New chat
+Library
+Images
+Scheduled
+Daily brief
+
+More
+New notebook
+Desktop Favorites
+Northpoint
+Misc
+All notebooks
+Lawn Mower Seat Tear Repair
+Current Geolocation Query
+SAM Monitor Status
+Efficient Golf Practice
+Enabling Face-On View
+1800 Millwright Trade
+Golf Round Prompts
+Kinematic Sequencing Analysis
+Reloading Wife T-Shirt
+Wife T-Shirts
+800-Lumen Bulb Equivalents
+Unavailable Fragrance Query
+9-Iron Distance Factors
+Medicare Grocery Card Scams
+Add Realtor Appointment Today
+Upstate SC Real Estate Brokerages
+Watching Calvary Chapel Chino Hills
+Ripping Audiobooks for Cadillac USB
+Microsoft Surface Dock Port Guide
+Federal Indictment of UMich Activists
+Adding Webpages to iPhone Home Screen
+Gray Court Post Office Hours
+Whirlpool Refrigerator Diagnostic Mode
+Southwest-Facing Home Superstitions Explained
+Understanding Lupus: Symptoms and Management
+Background Removed For Excel
+4-Iron Lower-Body Swing Analysis
+Driver Swing Analysis and Recommendations
+Guardians of the Galaxy Lead Actor
+Ford F-250 Towing Power Loss
+Canceling Guardian Membership Charges
+Conversation with Gemini
+Okay, I did something wrong. So here's the current HTML code before I edited anything, back when it was working. Because when I launch it now, I'm just going right to that error on both my laptop and the PC. <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Quick Launchpad — Personal Portal</title>
+
+<!-- Tailwind CSS -->
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Font: Inter -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+
+body {
+
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+background-color: #112218;
+
+background-image:
+
+radial-gradient(circle at 15% 10%, rgba(34, 84, 56, 0.45) 0%, transparent 45%),
+
+radial-gradient(circle at 85% 90%, rgba(20, 56, 37, 0.5) 0%, transparent 50%);
+
+color: #f0f5f2;
+
+min-height: 100vh;
+
+}
+
+
+
+/* Compact Scorecard Placard Styling */
+
+.placard-card {
+
+background-color: #f8faf9;
+
+border-radius: 14px;
+
+border: 1px solid rgba(255, 255, 255, 0.14);
+
+box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+
+transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+
+box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+
+background-color 0.16s ease;
+
+}
+
+
+
+.placard-card:hover {
+
+transform: translateY(-2px);
+
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+
+background-color: #ffffff;
+
+}
+
+
+
+.placard-card:active {
+
+transform: translateY(0px);
+
+}
+
+
+
+/* Drag & Drop Reorder States */
+
+.placard-wrapper.dragging {
+
+opacity: 0.45;
+
+transform: scale(0.98);
+
+}
+
+
+
+.placard-wrapper.drag-over .placard-card {
+
+outline: 2px dashed #34d399;
+
+outline-offset: 2px;
+
+background-color: #ecfdf5;
+
+}
+
+
+
+/* Category Header Banner (Inspired by Scorecard Section Header) */
+
+.category-banner {
+
+background: linear-gradient(90deg, rgba(13, 33, 22, 0.92) 0%, rgba(20, 48, 33, 0.88) 100%);
+
+border: 1px solid rgba(110, 200, 145, 0.22);
+
+border-radius: 12px;
+
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+
+}
+
+
+
+/* Custom Scrollbar */
+
+::-webkit-scrollbar {
+
+width: 8px;
+
+height: 8px;
+
+}
+
+::-webkit-scrollbar-track {
+
+background: #0d1b13;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+background: #274936;
+
+border-radius: 9999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+background: #36634a;
+
+}
+
+</style>
+
+</head>
+
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+
+
+<!-- Top Navigation & Control Bar -->
+
+<header class="sticky top-0 z-30 border-b border-emerald-900/60 bg-[#0d1c14]/95 backdrop-blur-md">
+
+<div class="mx-auto max-w-[1440px] px-4 py-2.5 sm:px-6">
+
+<div class="flex flex-wrap items-center justify-between gap-2.5">
+
+
+
+<!-- Category Tabs (Supports Chrome New Tab Hash Routing: #financial, #work, #golf, #shopping) -->
+
+<nav id="category-nav" aria-label="Categories" class="flex flex-wrap items-center gap-1.5">
+
+<!-- Populated dynamically via JS -->
+
+</nav>
+
+
+
+<!-- Right Controls: Instant Search + Edit Toggle + Add Card + Export -->
+
+<div class="flex flex-wrap items-center gap-2">
+
+<!-- Instant Filter Input -->
+
+<div class="relative">
+
+<svg class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-emerald-300/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+
+</svg>
+
+<input
+
+id="search-input"
+
+type="text"
+
+placeholder="Filter sites... ( / )"
+
+class="w-36 rounded-lg border border-emerald-800/70 bg-[#142b1f] py-1.5 pl-8 pr-6 text-xs text-emerald-50 placeholder-emerald-300/50 outline-none transition focus:w-48 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 sm:w-44"
+
+/>
+
+<button
+
+id="clear-search-btn"
+
+type="button"
+
+title="Clear search"
+
+class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-emerald-300/70 hover:text-white"
+
+>
+
+<svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+
+<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+
+</svg>
+
+</button>
+
+</div>
+
+
+
+<!-- Edit Mode Toggle -->
+
+<button
+
+id="toggle-edit-btn"
+
+type="button"
+
+title="Toggle Edit / Delete buttons on cards"
+
+class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-800/80 bg-[#152e21] px-2.5 py-1.5 text-xs font-medium text-emerald-200 transition hover:border-emerald-600 hover:bg-[#1b3a2a]"
+
+>
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+
+</svg>
+
+<span id="edit-btn-label">Edit</span>
+
+</button>
+
+
+
+<!-- + Add Card Button -->
+
+<button
+
+id="open-add-modal-btn"
+
+type="button"
+
+class="inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-emerald-950 shadow-sm transition hover:bg-emerald-400 active:scale-[0.99]"
+
+>
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+
+</svg>
+
+<span>Add Card</span>
+
+</button>
+
+
+
+<!-- + Category Button -->
+
+<button
+
+id="open-cat-modal-btn"
+
+type="button"
+
+title="Create a new category tab & shortcut hash"
+
+class="inline-flex items-center gap-1 rounded-lg border border-emerald-500/50 bg-emerald-500/15 px-2.5 py-1.5 text-xs font-semibold text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-500/25 hover:text-white active:scale-[0.99]"
+
+>
+
+<svg class="h-3.5 w-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+
+</svg>
+
+<span>Category</span>
+
+</button>
+
+
+
+<!-- GitHub Config Export Button -->
+
+<button
+
+id="open-export-modal-btn"
+
+type="button"
+
+title="Sync via folder file or copy config for GitHub"
+
+class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700/80 bg-[#163123] px-2.5 py-1.5 text-xs font-medium text-emerald-100 transition hover:border-emerald-500 hover:bg-[#1e422f]"
+
+>
+
+<svg class="h-3.5 w-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+
+</svg>
+
+<span class="hidden sm:inline">GitHub / Sync</span>
+
+</button>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<!-- Main Content Container -->
+
+<main class="mx-auto max-w-[1440px] px-4 py-4 sm:px-6">
+
+<!-- Local Changes Notice Banner (Shown when unsaved local edits exist) -->
+
+<div id="local-changes-banner" class="mb-3 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/30 bg-amber-950/50 px-3.5 py-2 text-xs text-amber-200">
+
+<div class="flex items-center gap-2">
+
+<span class="inline-block h-2 w-2 rounded-full bg-amber-400"></span>
+
+<span>You have local browser changes. Click <strong>GitHub / Sync</strong> to save a backup file to your <strong>Desktop Shortcut Project</strong> folder or update GitHub.</span>
+
+</div>
+
+<div class="flex items-center gap-2">
+
+<button id="banner-export-btn" type="button" class="rounded-md bg-amber-400/20 px-2.5 py-1 font-semibold text-amber-100 hover:bg-amber-400/30">
+
+Sync / Backup Now
+
+</button>
+
+<button id="reset-local-btn" type="button" class="rounded-md px-2 py-1 text-amber-300/80 hover:bg-amber-900/50 hover:text-amber-100">
+
+Reset to Default
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- Placard Grid Sections Mount Point -->
+
+<div id="dashboard-sections" class="space-y-4">
+
+<!-- Rendered dynamically by JS -->
+
+</div>
+
+
+
+<!-- Empty Filter State -->
+
+<div id="empty-state" class="hidden rounded-2xl border border-emerald-800/60 bg-[#0e1f16]/80 py-12 text-center">
+
+<p class="text-sm font-medium text-emerald-200">No matching sites found.</p>
+
+<p class="mt-1 text-xs text-emerald-400/75">Try clearing your search filter or adding a new placard.</p>
+
+<button id="empty-reset-btn" type="button" class="mt-3 rounded-lg bg-emerald-500/20 px-3 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/30">
+
+Show All Cards
+
+</button>
+
+</div>
+
+
+
+<!-- Subtle Footer with Hash Shortcut Tip -->
+
+<footer class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-emerald-900/50 pt-3 text-[11px] text-emerald-400/65">
+
+<div id="footer-hash-tip">
+
+Chrome Shortcut Tip: Point shortcuts directly to <code class="rounded bg-emerald-950/90 px-1.5 py-0.5 text-emerald-300">#financial</code>, <code class="rounded bg-emerald-950/90 px-1.5 py-0.5 text-emerald-300">#work</code>, <code class="rounded bg-emerald-950/90 px-1.5 py-0.5 text-emerald-300">#golf</code>, or <code class="rounded bg-emerald-950/90 px-1.5 py-0.5 text-emerald-300">#shopping</code>
+
+</div>
+
+<div id="card-counter-summary"></div>
+
+</footer>
+
+</main>
+
+
+
+<!-- ADD CATEGORY MODAL -->
+
+<div id="cat-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+
+<div class="w-full max-w-md rounded-2xl border border-emerald-700/60 bg-[#12261b] p-5 text-emerald-50 shadow-2xl">
+
+<div class="flex items-center justify-between border-b border-emerald-800/70 pb-3">
+
+<h2 class="text-base font-bold text-white">Add New Category</h2>
+
+<button id="close-cat-modal-btn" type="button" class="rounded-lg p-1 text-emerald-300/70 hover:bg-emerald-900/60 hover:text-white">
+
+<svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+
+<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+
+</svg>
+
+</button>
+
+</div>
+
+
+
+<form id="cat-form" class="mt-4 space-y-3.5">
+
+<!-- Category Name -->
+
+<div>
+
+<label for="new-cat-label" class="block text-xs font-semibold text-emerald-200">Category Name</label>
+
+<input id="new-cat-label" type="text" required placeholder="e.g., Health & Medical" class="mt-1 w-full rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-2 text-sm text-white placeholder-emerald-500/50 outline-none focus:border-emerald-400" />
+
+<p class="mt-1 text-[11px] text-emerald-300/75">
+
+Chrome New Tab URL Hash: <code id="new-cat-hash-preview" class="rounded bg-emerald-950 px-1.5 py-0.5 text-emerald-300">#category</code>
+
+</p>
+
+</div>
+
+
+
+<!-- Category Icon Picker -->
+
+<div>
+
+<label class="block text-xs font-semibold text-emerald-200">Choose an Icon</label>
+
+<div id="icon-swatches" class="mt-1.5 flex flex-wrap items-center gap-1.5">
+
+<!-- Icon buttons injected via JS -->
+
+</div>
+
+<input id="new-cat-icon" type="text" maxlength="4" value="📁" class="mt-2 w-20 rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-1.5 text-center text-sm text-white outline-none focus:border-emerald-400" title="Or type/paste any emoji" />
+
+</div>
+
+
+
+<!-- Form Actions -->
+
+<div class="flex items-center justify-end gap-2 border-t border-emerald-800/70 pt-3.5">
+
+<button id="cancel-cat-modal-btn" type="button" class="rounded-xl border border-emerald-700/70 px-3.5 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/50">
+
+Cancel
+
+</button>
+
+<button type="submit" class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-emerald-950 shadow-md hover:bg-emerald-400">
+
+Create Category
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<!-- ADD / EDIT CARD MODAL -->
+
+<div id="card-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+
+<div class="w-full max-w-md rounded-2xl border border-emerald-700/60 bg-[#12261b] p-5 text-emerald-50 shadow-2xl">
+
+<div class="flex items-center justify-between border-b border-emerald-800/70 pb-3">
+
+<h2 id="modal-title" class="text-base font-bold text-white">Add New Placard</h2>
+
+<button id="close-card-modal-btn" type="button" class="rounded-lg p-1 text-emerald-300/70 hover:bg-emerald-900/60 hover:text-white">
+
+<svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+
+<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+
+</svg>
+
+</button>
+
+</div>
+
+
+
+<form id="card-form" class="mt-4 space-y-3.5">
+
+<input type="hidden" id="edit-card-id" />
+
+
+
+<!-- Category Select -->
+
+<div>
+
+<label for="card-category" class="block text-xs font-semibold text-emerald-200">Category</label>
+
+<select id="card-category" required class="mt-1 w-full rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-2 text-sm text-white outline-none focus:border-emerald-400">
+
+<!-- Populated dynamically via JS -->
+
+</select>
+
+</div>
+
+
+
+<!-- Site Title -->
+
+<div>
+
+<label for="card-title" class="block text-xs font-semibold text-emerald-200">Site Name</label>
+
+<input id="card-title" type="text" required placeholder="e.g., Fidelity" class="mt-1 w-full rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-2 text-sm text-white placeholder-emerald-500/50 outline-none focus:border-emerald-400" />
+
+</div>
+
+
+
+<!-- Subtitle -->
+
+<div>
+
+<label for="card-subtitle" class="block text-xs font-semibold text-emerald-200">Short Subtitle</label>
+
+<input id="card-subtitle" type="text" required placeholder="e.g., 401(k) & Brokerage" class="mt-1 w-full rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-2 text-sm text-white placeholder-emerald-500/50 outline-none focus:border-emerald-400" />
+
+</div>
+
+
+
+<!-- Website URL -->
+
+<div>
+
+<label for="card-url" class="block text-xs font-semibold text-emerald-200">Website URL</label>
+
+<input id="card-url" type="text" required placeholder="https://www.fidelity.com" class="mt-1 w-full rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-2 text-sm text-white placeholder-emerald-500/50 outline-none focus:border-emerald-400" />
+
+</div>
+
+
+
+<!-- Badge Accent Color -->
+
+<div>
+
+<label class="block text-xs font-semibold text-emerald-200">Badge Accent Color</label>
+
+<div id="color-swatches" class="mt-1.5 flex flex-wrap items-center gap-2">
+
+<!-- Swatches injected by JS -->
+
+</div>
+
+<input type="hidden" id="card-color" value="#15803d" />
+
+</div>
+
+
+
+<!-- Form Actions -->
+
+<div class="flex items-center justify-between gap-2 border-t border-emerald-800/70 pt-3.5">
+
+<button id="modal-delete-card-btn" type="button" class="hidden inline-flex items-center gap-1 rounded-xl border border-rose-500/40 bg-rose-950/60 px-3 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-800/70 hover:text-white">
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+
+</svg>
+
+<span>Delete Card</span>
+
+</button>
+
+<div class="ml-auto flex items-center gap-2">
+
+<button id="cancel-card-modal-btn" type="button" class="rounded-xl border border-emerald-700/70 px-3.5 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/50">
+
+Cancel
+
+</button>
+
+<button type="submit" class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-emerald-950 shadow-md hover:bg-emerald-400">
+
+Save Placard
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<!-- CONFIRM DELETE MODAL (Replaces browser confirm() cleanly) -->
+
+<div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+
+<div class="w-full max-w-sm rounded-2xl border border-rose-500/40 bg-[#14241c] p-5 text-emerald-50 shadow-2xl">
+
+<div class="flex items-start gap-3">
+
+<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400">
+
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+
+</svg>
+
+</div>
+
+<div>
+
+<h3 id="confirm-modal-title" class="text-sm font-bold text-white">Delete Item?</h3>
+
+<p id="confirm-modal-message" class="mt-1 text-xs leading-relaxed text-emerald-200/80">Are you sure you want to remove this?</p>
+
+</div>
+
+</div>
+
+<div class="mt-4 flex items-center justify-end gap-2 border-t border-emerald-800/60 pt-3">
+
+<button id="cancel-confirm-btn" type="button" class="rounded-xl border border-emerald-700/70 px-3.5 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/50">
+
+Cancel
+
+</button>
+
+<button id="accept-confirm-btn" type="button" class="rounded-xl bg-rose-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-rose-500">
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- GITHUB SYNC / EXPORT MODAL -->
+
+<div id="export-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+
+<div class="w-full max-w-lg rounded-2xl border border-emerald-700/60 bg-[#12261b] p-5 text-emerald-50 shadow-2xl">
+
+<div class="flex items-center justify-between border-b border-emerald-800/70 pb-3">
+
+<h2 class="text-base font-bold text-white">Sync Across Devices</h2>
+
+<button id="close-export-modal-btn" type="button" class="rounded-lg p-1 text-emerald-300/70 hover:bg-emerald-900/60 hover:text-white">
+
+<svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+
+<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+
+</svg>
+
+</button>
+
+</div>
+
+
+
+<!-- Option 1: Folder Sync File (For Dropbox / Google Drive "Desktop Shortcut Project" folder) -->
+
+<div class="mt-3.5 rounded-xl border border-emerald-600/40 bg-[#0d1c14] p-3.5">
+
+<div class="flex items-center justify-between">
+
+<h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Option 1: Desktop Shortcut Project Folder Sync</h3>
+
+<span class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">Fastest</span>
+
+</div>
+
+<p class="mt-1 text-xs leading-relaxed text-emerald-200/80">
+
+Save <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">launchpad-sync.json</code> into your synced <strong>Desktop Shortcut Project</strong> folder (Dropbox / OneDrive / Google Drive). On your desktop, click <strong>Load Sync File</strong> to pull in your latest cards immediately.
+
+</p>
+
+<div class="mt-3 flex flex-wrap items-center gap-2">
+
+<button id="save-sync-file-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-emerald-950 shadow-sm hover:bg-emerald-400">
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+
+</svg>
+
+<span>Save Sync File to Folder</span>
+
+</button>
+
+<button id="load-sync-file-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25">
+
+<svg class="h-3.5 w-3.5 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+
+</svg>
+
+<span>Load Sync File</span>
+
+</button>
+
+<input id="sync-file-input" type="file" accept=".json,.txt,application/json" class="hidden" />
+
+</div>
+
+</div>
+
+
+
+<!-- Option 2: GitHub Code Snippet -->
+
+<div class="mt-3.5">
+
+<h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Option 2: Update GitHub Master Code</h3>
+
+<p class="mt-1 text-xs leading-relaxed text-emerald-200/80">
+
+Or copy the updated block below and replace <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">DEFAULT_CATEGORIES</code> and <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">DEFAULT_SITE_DATA</code> in your GitHub <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">index.html</code> file.
+
+</p>
+
+<textarea id="export-code-area" readonly rows="5" class="mt-2 w-full rounded-xl border border-emerald-700/70 bg-[#0b1811] p-2.5 font-mono text-[11px] text-emerald-200 outline-none focus:border-emerald-400"></textarea>
+
+</div>
+
+
+
+<div class="mt-3 flex items-center justify-between gap-2 border-t border-emerald-800/70 pt-3">
+
+<span id="copy-feedback" class="text-xs font-semibold text-emerald-400"></span>
+
+<div class="flex items-center gap-2">
+
+<button id="done-export-modal-btn" type="button" class="rounded-xl border border-emerald-700/70 px-3.5 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/50">
+
+Close
+
+</button>
+
+<button id="copy-export-code-btn" type="button" class="rounded-xl bg-emerald-500/20 border border-emerald-500/50 px-3.5 py-1.5 text-xs font-bold text-emerald-200 hover:bg-emerald-500/30">
+
+Copy GitHub Code
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Toast Notification -->
+
+<div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 rounded-xl border border-emerald-400/40 bg-[#0c1c13] px-4 py-2.5 text-xs font-semibold text-emerald-100 opacity-0 shadow-xl transition-all duration-200">
+
+Saved!
+
+</div>
+
+
+
+<script>
+
+// =========================================================================
+
+// 1. MASTER SITE CONFIGURATION (Paste exported updates here on GitHub)
+
+// =========================================================================
+
+const DEFAULT_CATEGORIES = [
+
+{ id: 'all', label: 'All Views', icon: '✦' },
+
+{ id: 'financial', label: 'Financial', icon: '💳' },
+
+{ id: 'work', label: 'Work & Tools', icon: '💼' },
+
+{ id: 'golf', label: 'Golf & Travel', icon: '⛳' },
+
+{ id: 'shopping', label: 'Shopping', icon: '🛍️' }
+
+];
+
+
+
+const DEFAULT_SITE_DATA = [
+
+// --- FINANCIAL ---
+
+{ id: 'fin-1', category: 'financial', title: 'Fidelity', subtitle: '401(k), IRA & Brokerage', url: 'https://www.fidelity.com', color: '#15803d' },
+
+{ id: 'fin-2', category: 'financial', title: 'Voya Financial', subtitle: 'Retirement & Plan Portal', url: 'https://www.voya.com', color: '#ea580c' },
+
+{ id: 'fin-3', category: 'financial', title: 'Chase Bank', subtitle: 'Checking, Savings & Cards', url: 'https://www.chase.com', color: '#1d4ed8' },
+
+{ id: 'fin-4', category: 'financial', title: 'Wells Fargo', subtitle: 'Banking & Mortgage', url: 'https://www.wellsfargo.com', color: '#b91c1c' },
+
+{ id: 'fin-5', category: 'financial', title: 'Capital One', subtitle: 'Credit Cards & Auto', url: 'https://www.capitalone.com', color: '#0369a1' },
+
+{ id: 'fin-6', category: 'financial', title: 'Vanguard', subtitle: 'Index Funds & Investments', url: 'https://investor.vanguard.com', color: '#881337' },
+
+
+
+// --- WORK & TOOLS ---
+
+{ id: 'wrk-1', category: 'work', title: 'IDS Intranet', subtitle: 'Company Hub & Portal', url: 'https://www.google.com', color: '#0f766e' },
+
+{ id: 'wrk-2', category: 'work', title: 'Workday', subtitle: 'HR, Payroll & Benefits', url: 'https://www.myworkday.com', color: '#2563eb' },
+
+{ id: 'wrk-3', category: 'work', title: 'SAP Concur', subtitle: 'Travel & Expense Reports', url: 'https://www.concursolutions.com', color: '#d97706' },
+
+{ id: 'wrk-4', category: 'work', title: 'Dropbox', subtitle: 'Cloud Files & Synced Docs', url: 'https://www.dropbox.com', color: '#1d4ed8' },
+
+{ id: 'wrk-5', category: 'work', title: 'Google Maps', subtitle: 'Routes, Courses & Traffic', url: 'https://maps.google.com', color: '#16a34a' },
+
+{ id: 'wrk-6', category: 'work', title: 'Google Gemini', subtitle: 'AI Workspace & Projects', url: 'https://gemini.google.com', color: '#6d28d9' },
+
+
+
+// --- GOLF & TRAVEL ---
+
+{ id: 'glf-1', category: 'golf', title: 'Carolina Springs Golf Club', subtitle: '1680 Scuffletown Rd, Fountain Inn, SC', url: 'https://maps.google.com/?q=Carolina+Springs+Golf+Club+Fountain+Inn+SC', color: '#15803d' },
+
+{ id: 'glf-2', category: 'golf', title: 'Willow Creek Golf Club', subtitle: '205 Sandy Run, Greer, SC', url: 'https://maps.google.com/?q=Willow+Creek+Golf+Club+Greer+SC', color: '#047857' },
+
+{ id: 'glf-3', category: 'golf', title: 'TripIt Pro', subtitle: 'Flight & Hotel Itineraries', url: 'https://www.tripit.com', color: '#0284c7' },
+
+{ id: 'glf-4', category: 'golf', title: 'Pasco County OCRS', subtitle: 'Official Records & Property', url: 'https://www.pascoclerk.com', color: '#334155' },
+
+
+
+// --- SHOPPING ---
+
+{ id: 'shp-1', category: 'shopping', title: 'Amazon', subtitle: 'Orders, Prime & Household', url: 'https://www.amazon.com', color: '#d97706' },
+
+{ id: 'shp-2', category: 'shopping', title: 'Redbubble', subtitle: 'Print-on-Demand Shop', url: 'https://www.redbubble.com', color: '#dc2626' },
+
+{ id: 'shp-3', category: 'shopping', title: 'Amazon Merch', subtitle: 'Merch on Demand Dashboard', url: 'https://merch.amazon.com', color: '#1e293b' }
+
+];
+
+
+
+const BADGE_COLORS = [
+
+'#15803d', '#047857', '#0f766e', '#0369a1',
+
+'#1d4ed8', '#6d28d9', '#881337', '#b91c1c',
+
+'#ea580c', '#d97706', '#334155', '#1e293b'
+
+];
+
+
+
+const CATEGORY_ICONS = [
+
+'📁', '🏥', '🏠', '🚗', '✈️', '📰',
+
+'📺', '🎵', '🛠️', '📊', '🎓', '⭐'
+
+];
+
+
+
+const STORAGE_KEY = 'launchpad_placards_v1';
+
+const CATEGORIES_STORAGE_KEY = 'launchpad_categories_v1';
+
+
+
+// =========================================================================
+
+// 2. APPLICATION STATE
+
+// =========================================================================
+
+let categories = loadCategories();
+
+let siteData = loadSiteData();
+
+let activeCategory = getCategoryFromHash();
+
+let searchQuery = '';
+
+let isEditMode = false;
+
+let draggedCardId = null;
+
+let draggedCardCategory = null;
+
+
+
+function loadCategories() {
+
+try {
+
+const saved = localStorage.getItem(CATEGORIES_STORAGE_KEY);
+
+if (saved) {
+
+const parsed = JSON.parse(saved);
+
+if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+
+}
+
+} catch (e) {
+
+console.warn('Could not read categories from localStorage:', e);
+
+}
+
+return JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+
+}
+
+
+
+function saveCategories() {
+
+try {
+
+localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(categories));
+
+updateLocalBannerVisibility();
+
+} catch (e) {
+
+console.warn('Could not write categories to localStorage:', e);
+
+}
+
+}
+
+
+
+function loadSiteData() {
+
+try {
+
+const saved = localStorage.getItem(STORAGE_KEY);
+
+if (saved) {
+
+const parsed = JSON.parse(saved);
+
+if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+
+}
+
+} catch (e) {
+
+console.warn('Could not read localStorage:', e);
+
+}
+
+return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+
+}
+
+
+
+function saveSiteData() {
+
+try {
+
+localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+
+updateLocalBannerVisibility();
+
+} catch (e) {
+
+console.warn('Could not write localStorage:', e);
+
+}
+
+}
+
+
+
+function hasLocalModifications() {
+
+return (
+
+JSON.stringify(siteData) !== JSON.stringify(DEFAULT_SITE_DATA) ||
+
+JSON.stringify(categories) !== JSON.stringify(DEFAULT_CATEGORIES)
+
+);
+
+}
+
+
+
+function updateLocalBannerVisibility() {
+
+const banner = document.getElementById('local-changes-banner');
+
+if (hasLocalModifications()) {
+
+banner.classList.remove('hidden');
+
+banner.classList.add('flex');
+
+} else {
+
+banner.classList.add('hidden');
+
+banner.classList.remove('flex');
+
+}
+
+}
+
+
+
+// =========================================================================
+
+// 3. URL HASH ROUTING (#financial, #work, #golf, #shopping)
+
+// =========================================================================
+
+function getCategoryFromHash() {
+
+const rawHash = window.location.hash.replace('#', '').trim().toLowerCase();
+
+const validIds = categories.map(c => c.id);
+
+return validIds.includes(rawHash) ? rawHash : 'all';
+
+}
+
+
+
+function setCategory(catId) {
+
+activeCategory = catId;
+
+try {
+
+if (window.location.protocol !== 'blob:') {
+
+if (catId === 'all') {
+
+history.replaceState(null, '', window.location.pathname + window.location.search);
+
+} else {
+
+history.replaceState(null, '', '#' + catId);
+
+}
+
+}
+
+} catch (e) {
+
+// Ignore history restriction in sandboxed preview frames
+
+}
+
+renderNav();
+
+renderDashboard();
+
+}
+
+
+
+window.addEventListener('hashchange', () => {
+
+activeCategory = getCategoryFromHash();
+
+renderNav();
+
+renderDashboard();
+
+});
+
+
+
+// =========================================================================
+
+// 4. HELPERS (Domain extraction, Monogram, Favicon Fallback)
+
+// =========================================================================
+
+function extractDomain(url) {
+
+try {
+
+const normalized = url.startsWith('http') ? url : 'https://' + url;
+
+return new URL(normalized).hostname.replace(/^www\./, '');
+
+} catch {
+
+return url;
+
+}
+
+}
+
+
+
+function getInitials(title) {
+
+const words = title.trim().split(/\s+/);
+
+if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+
+return (words[0][0] + words[1][0]).toUpperCase();
+
+}
+
+
+
+function escapeHtml(str) {
+
+return String(str)
+
+.replace(/&/g, '&amp;')
+
+.replace(/</g, '&lt;')
+
+.replace(/>/g, '&gt;')
+
+.replace(/"/g, '&quot;');
+
+}
+
+
+
+function showToast(message) {
+
+const toast = document.getElementById('toast');
+
+toast.textContent = message;
+
+toast.classList.remove('opacity-0', 'translate-y-4');
+
+toast.classList.add('opacity-100', 'translate-y-0');
+
+clearTimeout(toast._timer);
+
+toast._timer = setTimeout(() => {
+
+toast.classList.add('opacity-0', 'translate-y-4');
+
+toast.classList.remove('opacity-100', 'translate-y-0');
+
+}, 2400);
+
+}
+
+
+
+// =========================================================================
+
+// 5. RENDERING NAVIGATION & COMPACT PLACARDS
+
+// =========================================================================
+
+function renderCategorySelectOptions() {
+
+const select = document.getElementById('card-category');
+
+if (!select) return;
+
+const assignable = categories.filter(c => c.id !== 'all');
+
+select.innerHTML = assignable
+
+.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.icon)} ${escapeHtml(c.label)}</option>`)
+
+.join('');
+
+}
+
+
+
+function renderFooterHashTip() {
+
+const footerTip = document.getElementById('footer-hash-tip');
+
+if (!footerTip) return;
+
+const hashes = categories
+
+.filter(c => c.id !== 'all')
+
+.map(c => `<code class="rounded bg-emerald-950/90 px-1.5 py-0.5 text-emerald-300">#${escapeHtml(c.id)}</code>`);
+
+footerTip.innerHTML = `Chrome Shortcut Tip: Point shortcuts directly to ${hashes.join(', ')}`;
+
+}
+
+
+
+function renderNav() {
+
+const nav = document.getElementById('category-nav');
+
+nav.innerHTML = categories.map(cat => {
+
+const isActive = activeCategory === cat.id;
+
+const count = cat.id === 'all'
+
+? siteData.length
+
+: siteData.filter(s => s.category === cat.id).length;
+
+const isDeletable = isEditMode && cat.id !== 'all';
+
+
+
+return `
+
+<div class="inline-flex items-center">
+
+<button
+
+type="button"
+
+data-cat="${escapeHtml(cat.id)}"
+
+class="cat-pill inline-flex items-center gap-1.5 ${isDeletable ? 'rounded-l-full pr-2' : 'rounded-full px-3'} pl-3 py-1.5 text-xs font-semibold transition ${
+
+isActive
+
+? 'bg-emerald-400 text-emerald-950 shadow-sm'
+
+: 'bg-[#152d20] text-emerald-200/85 hover:bg-[#1d3d2c] hover:text-white'
+
+}"
+
+>
+
+<span>${escapeHtml(cat.icon)}</span>
+
+<span>${escapeHtml(cat.label)}</span>
+
+<span class="rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+
+isActive ? 'bg-emerald-950/20 text-emerald-950' : 'bg-black/25 text-emerald-300/80'
+
+}">${count}</span>
+
+</button>
+
+${isDeletable ? `
+
+<button
+
+type="button"
+
+data-del-cat="${escapeHtml(cat.id)}"
+
+title="Delete ${escapeHtml(cat.label)} category"
+
+class="del-cat-btn rounded-r-full border-l border-emerald-950/30 bg-rose-900/85 px-2 py-1.5 text-xs font-bold text-rose-100 hover:bg-rose-700"
+
+>×</button>
+
+` : ''}
+
+</div>
+
+`;
+
+}).join('');
+
+
+
+nav.querySelectorAll('.cat-pill').forEach(btn => {
+
+btn.addEventListener('click', () => setCategory(btn.dataset.cat));
+
+});
+
+
+
+nav.querySelectorAll('.del-cat-btn').forEach(btn => {
+
+btn.addEventListener('click', (e) => {
+
+e.stopPropagation();
+
+requestDeleteCategory(btn.dataset.delCat);
+
+});
+
+});
+
+}
+
+
+
+function requestDeleteCategory(targetId) {
+
+const catObj = categories.find(c => c.id === targetId);
+
+if (!catObj) return;
+
+const cardCount = siteData.filter(s => s.category === targetId).length;
+
+const extraMsg = cardCount > 0
+
+? ` This will also remove ${cardCount} placard${cardCount === 1 ? '' : 's'} inside it.`
+
+: '';
+
+
+
+openConfirmModal(
+
+`Delete "${catObj.label}" Category?`,
+
+`Remove the ${catObj.label} tab and shortcut hash (#${catObj.id})?${extraMsg}`,
+
+() => {
+
+categories = categories.filter(c => c.id !== targetId);
+
+siteData = siteData.filter(s => s.category !== targetId);
+
+saveCategories();
+
+saveSiteData();
+
+if (activeCategory === targetId) activeCategory = 'all';
+
+renderCategorySelectOptions();
+
+renderFooterHashTip();
+
+renderNav();
+
+renderDashboard();
+
+showToast(`Removed "${catObj.label}"`);
+
+}
+
+);
+
+}
+
+
+
+function requestDeleteCard(targetId) {
+
+const cardObj = siteData.find(s => s.id === targetId);
+
+if (!cardObj) return;
+
+openConfirmModal(
+
+`Delete "${cardObj.title}"?`,
+
+`Remove this placard from your dashboard? You can restore defaults anytime if needed.`,
+
+() => {
+
+siteData = siteData.filter(item => item.id !== targetId);
+
+saveSiteData();
+
+renderNav();
+
+renderDashboard();
+
+closeCardModal();
+
+showToast(`Removed "${cardObj.title}"`);
+
+}
+
+);
+
+}
+
+
+
+function renderDashboard() {
+
+const container = document.getElementById('dashboard-sections');
+
+const emptyState = document.getElementById('empty-state');
+
+const counterSummary = document.getElementById('card-counter-summary');
+
+
+
+const query = searchQuery.trim().toLowerCase();
+
+const visibleCategories = activeCategory === 'all'
+
+? categories.filter(c => c.id !== 'all')
+
+: categories.filter(c => c.id === activeCategory);
+
+
+
+let totalShown = 0;
+
+const sectionsHtml = visibleCategories.map(cat => {
+
+const items = siteData.filter(item => {
+
+if (item.category !== cat.id) return false;
+
+if (!query) return true;
+
+return (
+
+item.title.toLowerCase().includes(query) ||
+
+item.subtitle.toLowerCase().includes(query) ||
+
+item.url.toLowerCase().includes(query)
+
+);
+
+});
+
+
+
+if (items.length === 0) {
+
+// If viewing a newly created empty category directly, show a helpful prompt
+
+if (activeCategory === cat.id && !query) {
+
+return `
+
+<section aria-label="${escapeHtml(cat.label)}">
+
+<div class="category-banner mb-2.5 flex items-center justify-between px-3.5 py-2">
+
+<div class="flex items-center gap-2">
+
+<span class="text-sm">${escapeHtml(cat.icon)}</span>
+
+<h2 class="text-sm font-bold tracking-wide text-white">${escapeHtml(cat.label)}</h2>
+
+</div>
+
+<div class="flex items-center gap-2">
+
+<span class="rounded-full bg-emerald-400 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-950">0 Sites</span>
+
+<button
+
+type="button"
+
+data-banner-del-cat="${escapeHtml(cat.id)}"
+
+title="Delete ${escapeHtml(cat.label)} category"
+
+class="banner-del-cat-btn inline-flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-950/70 px-2 py-0.5 text-[11px] font-semibold text-rose-200 transition hover:bg-rose-700 hover:text-white"
+
+>
+
+<svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+
+</svg>
+
+<span>Delete Category</span>
+
+</button>
+
+</div>
+
+</div>
+
+<div class="rounded-2xl border border-dashed border-emerald-700/60 bg-[#0e1f16]/60 py-8 text-center">
+
+<p class="text-xs font-medium text-emerald-200">No placards in <strong>${escapeHtml(cat.label)}</strong> yet.</p>
+
+<button type="button" onclick="openCardModal()" class="mt-2.5 inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold text-emerald-950 hover:bg-emerald-400">
+
++ Add First Placard
+
+</button>
+
+</div>
+
+</section>
+
+`;
+
+}
+
+return '';
+
+}
+
+totalShown += items.length;
+
+
+
+const cardsHtml = items.map(item => {
+
+const domain = extractDomain(item.url);
+
+const initials = getInitials(item.title);
+
+const safeUrl = item.url.startsWith('http') ? item.url : 'https://' + item.url;
+
+const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`;
+
+const canDrag = !query;
+
+
+
+return `
+
+<div
+
+class="placard-wrapper group relative"
+
+data-card-id="${escapeHtml(item.id)}"
+
+data-card-cat="${escapeHtml(item.category)}"
+
+draggable="${canDrag ? 'true' : 'false'}"
+
+>
+
+<a
+
+href="${escapeHtml(safeUrl)}"
+
+target="_blank"
+
+rel="noopener noreferrer"
+
+draggable="false"
+
+class="placard-card flex h-[72px] items-center gap-3 px-3 py-2 no-underline"
+
+>
+
+<!-- Subtle Drag Handle Indicator (Appears on hover when reordering is active) -->
+
+${canDrag ? `
+
+<div
+
+title="Drag to reorder within ${escapeHtml(cat.label)}"
+
+class="drag-handle -ml-1.5 mr-[-4px] flex shrink-0 cursor-grab items-center text-slate-300 opacity-0 transition-opacity group-hover:opacity-100 active:cursor-grabbing ${isEditMode ? '!opacity-100 !text-emerald-600' : ''}"
+
+>
+
+<svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor">
+
+<circle cx="5.5" cy="3.5" r="1.25" />
+
+<circle cx="10.5" cy="3.5" r="1.25" />
+
+<circle cx="5.5" cy="8" r="1.25" />
+
+<circle cx="10.5" cy="8" r="1.25" />
+
+<circle cx="5.5" cy="12.5" r="1.25" />
+
+<circle cx="10.5" cy="12.5" r="1.25" />
+
+</svg>
+
+</div>
+
+` : ''}
+
+
+
+<!-- Left Color-Coded Brand Badge with Auto-Favicon + Monogram Fallback -->
+
+<div
+
+class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold tracking-tight text-white shadow-inner"
+
+style="background-color: ${escapeHtml(item.color || '#15803d')};"
+
+>
+
+<span class="monogram-text select-none">${escapeHtml(initials)}</span>
+
+<img
+
+src="${faviconUrl}"
+
+alt=""
+
+draggable="false"
+
+loading="lazy"
+
+onload="if(this.naturalWidth > 16){ this.classList.remove('hidden'); this.previousElementSibling.classList.add('hidden'); }"
+
+onerror="this.remove();"
+
+class="hidden h-7 w-7 rounded-md bg-white p-0.5 object-contain shadow-sm"
+
+/>
+
+</div>
+
+
+
+<!-- Right Text Stack (Compact Golf Scorecard Placard Style) -->
+
+<div class="min-w-0 flex-1">
+
+<div class="truncate text-[14px] font-bold leading-tight text-slate-900 group-hover:text-emerald-900">
+
+${escapeHtml(item.title)}
+
+</div>
+
+<div class="mt-0.5 truncate text-[11.5px] font-medium leading-tight text-slate-500">
+
+${escapeHtml(item.subtitle)}
+
+</div>
+
+<div class="mt-1 truncate text-[11px] font-semibold leading-tight text-teal-700">
+
+${escapeHtml(domain)}
+
+</div>
+
+</div>
+
+</a>
+
+
+
+<!-- Edit / Delete Controls (Visible when Edit Mode is active) -->
+
+<div class="${isEditMode ? 'flex' : 'hidden'} absolute right-2 top-1/2 -translate-y-1/2 items-center gap-1 rounded-lg bg-slate-900/90 p-1 shadow-md">
+
+<button
+
+type="button"
+
+data-edit-id="${escapeHtml(item.id)}"
+
+title="Edit card"
+
+class="edit-card-btn rounded p-1 text-emerald-300 hover:bg-slate-700 hover:text-white"
+
+>
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+
+</svg>
+
+</button>
+
+<button
+
+type="button"
+
+data-delete-id="${escapeHtml(item.id)}"
+
+title="Remove card"
+
+class="delete-card-btn rounded p-1 text-rose-300 hover:bg-rose-900/70 hover:text-white"
+
+>
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+
+</svg>
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}).join('');
+
+
+
+return `
+
+<section aria-label="${escapeHtml(cat.label)}">
+
+<!-- Scorecard-Style Section Header Pill -->
+
+<div class="category-banner mb-2.5 flex items-center justify-between px-3.5 py-2">
+
+<div class="flex items-center gap-2">
+
+<span class="text-sm">${cat.icon}</span>
+
+<h2 class="text-sm font-bold tracking-wide text-white">${escapeHtml(cat.label)}</h2>
+
+</div>
+
+<div class="flex items-center gap-2">
+
+<span class="rounded-full bg-emerald-400 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-950">
+
+${items.length} ${items.length === 1 ? 'Site' : 'Sites'}
+
+</span>
+
+<button
+
+type="button"
+
+data-banner-del-cat="${escapeHtml(cat.id)}"
+
+title="Delete ${escapeHtml(cat.label)} category"
+
+class="${isEditMode ? 'inline-flex' : 'hidden'} banner-del-cat-btn items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-950/80 px-2 py-0.5 text-[11px] font-semibold text-rose-200 transition hover:bg-rose-700 hover:text-white"
+
+>
+
+<svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+
+</svg>
+
+<span>Delete Category</span>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- Compact Multi-Column Grid (Fits ~20 placards on a Surface Pro screen) -->
+
+<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+${cardsHtml}
+
+</div>
+
+</section>
+
+`;
+
+}).join('');
+
+
+
+container.innerHTML = sectionsHtml;
+
+counterSummary.textContent = `Showing ${totalShown} of ${siteData.length} placards`;
+
+
+
+if (totalShown === 0 && sectionsHtml.trim() === '') {
+
+emptyState.classList.remove('hidden');
+
+} else {
+
+emptyState.classList.add('hidden');
+
+}
+
+
+
+// Bind Category Banner Delete handlers
+
+container.querySelectorAll('.banner-del-cat-btn').forEach(btn => {
+
+btn.addEventListener('click', (e) => {
+
+e.preventDefault();
+
+e.stopPropagation();
+
+requestDeleteCategory(btn.dataset.bannerDelCat);
+
+});
+
+});
+
+
+
+// Bind Edit & Delete handlers
+
+container.querySelectorAll('.edit-card-btn').forEach(btn => {
+
+btn.addEventListener('click', (e) => {
+
+e.preventDefault();
+
+e.stopPropagation();
+
+openCardModal(btn.dataset.editId);
+
+});
+
+});
+
+
+
+container.querySelectorAll('.delete-card-btn').forEach(btn => {
+
+btn.addEventListener('click', (e) => {
+
+e.preventDefault();
+
+e.stopPropagation();
+
+requestDeleteCard(btn.dataset.deleteId);
+
+});
+
+});
+
+
+
+// Bind Drag & Drop + Touch Reorder within the same category
+
+if (!query) {
+
+bindPlacardDragAndDrop(container);
+
+}
+
+}
+
+
+
+function reorderCardWithinCategory(sourceId, targetId) {
+
+if (!sourceId || !targetId || sourceId === targetId) return;
+
+const sourceIndex = siteData.findIndex(item => item.id === sourceId);
+
+const targetIndex = siteData.findIndex(item => item.id === targetId);
+
+if (sourceIndex === -1 || targetIndex === -1) return;
+
+if (siteData[sourceIndex].category !== siteData[targetIndex].category) return;
+
+
+
+const [movedItem] = siteData.splice(sourceIndex, 1);
+
+const updatedTargetIndex = siteData.findIndex(item => item.id === targetId);
+
+const insertIndex = sourceIndex < targetIndex ? updatedTargetIndex + 1 : updatedTargetIndex;
+
+siteData.splice(insertIndex, 0, movedItem);
+
+
+
+saveSiteData();
+
+renderDashboard();
+
+showToast('Card order updated');
+
+}
+
+
+
+function bindPlacardDragAndDrop(container) {
+
+const wrappers = container.querySelectorAll('.placard-wrapper');
+
+
+
+wrappers.forEach(wrapper => {
+
+// Desktop HTML5 Drag & Drop
+
+wrapper.addEventListener('dragstart', (e) => {
+
+draggedCardId = wrapper.dataset.cardId;
+
+draggedCardCategory = wrapper.dataset.cardCat;
+
+wrapper.classList.add('dragging');
+
+if (e.dataTransfer) {
+
+e.dataTransfer.effectAllowed = 'move';
+
+e.dataTransfer.setData('text/plain', draggedCardId);
+
+}
+
+});
+
+
+
+wrapper.addEventListener('dragend', () => {
+
+wrapper.classList.remove('dragging');
+
+container.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+
+draggedCardId = null;
+
+draggedCardCategory = null;
+
+});
+
+
+
+wrapper.addEventListener('dragover', (e) => {
+
+if (!draggedCardId || draggedCardId === wrapper.dataset.cardId) return;
+
+if (draggedCardCategory !== wrapper.dataset.cardCat) return;
+
+e.preventDefault();
+
+if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+
+wrapper.classList.add('drag-over');
+
+});
+
+
+
+wrapper.addEventListener('dragleave', () => {
+
+wrapper.classList.remove('drag-over');
+
+});
+
+
+
+wrapper.addEventListener('drop', (e) => {
+
+e.preventDefault();
+
+wrapper.classList.remove('drag-over');
+
+if (draggedCardId && draggedCardCategory === wrapper.dataset.cardCat) {
+
+reorderCardWithinCategory(draggedCardId, wrapper.dataset.cardId);
+
+}
+
+});
+
+
+
+// Surface Pro / Touchscreen Drag via Handle
+
+const handle = wrapper.querySelector('.drag-handle');
+
+if (handle) {
+
+let touchSourceId = null;
+
+let touchSourceCat = null;
+
+let lastHoverWrapper = null;
+
+
+
+handle.addEventListener('touchstart', (e) => {
+
+if (e.touches.length !== 1) return;
+
+e.preventDefault();
+
+touchSourceId = wrapper.dataset.cardId;
+
+touchSourceCat = wrapper.dataset.cardCat;
+
+wrapper.classList.add('dragging');
+
+}, { passive: false });
+
+
+
+handle.addEventListener('touchmove', (e) => {
+
+if (!touchSourceId || e.touches.length !== 1) return;
+
+e.preventDefault();
+
+const touch = e.touches[0];
+
+const elUnderFinger = document.elementFromPoint(touch.clientX, touch.clientY);
+
+const targetWrapper = elUnderFinger ? elUnderFinger.closest('.placard-wrapper') : null;
+
+
+
+if (lastHoverWrapper && lastHoverWrapper !== targetWrapper) {
+
+lastHoverWrapper.classList.remove('drag-over');
+
+lastHoverWrapper = null;
+
+}
+
+
+
+if (
+
+targetWrapper &&
+
+targetWrapper.dataset.cardId !== touchSourceId &&
+
+targetWrapper.dataset.cardCat === touchSourceCat
+
+) {
+
+targetWrapper.classList.add('drag-over');
+
+lastHoverWrapper = targetWrapper;
+
+}
+
+}, { passive: false });
+
+
+
+handle.addEventListener('touchend', () => {
+
+wrapper.classList.remove('dragging');
+
+if (lastHoverWrapper) {
+
+const targetId = lastHoverWrapper.dataset.cardId;
+
+lastHoverWrapper.classList.remove('drag-over');
+
+lastHoverWrapper = null;
+
+reorderCardWithinCategory(touchSourceId, targetId);
+
+}
+
+touchSourceId = null;
+
+touchSourceCat = null;
+
+});
+
+}
+
+});
+
+}
+
+
+
+// =========================================================================
+
+// 6. MODAL & FORM LOGIC (+ Add Card, Edit Card, Export for GitHub)
+
+// =========================================================================
+
+function renderColorSwatches(selectedColor) {
+
+const container = document.getElementById('color-swatches');
+
+container.innerHTML = BADGE_COLORS.map(hex => `
+
+<button
+
+type="button"
+
+data-color="${hex}"
+
+class="h-6 w-6 rounded-full border-2 transition ${
+
+hex.toLowerCase() === selectedColor.toLowerCase()
+
+? 'scale-110 border-white ring-2 ring-emerald-400'
+
+: 'border-transparent opacity-80 hover:opacity-100'
+
+}"
+
+style="background-color: ${hex};"
+
+></button>
+
+`).join('');
+
+
+
+container.querySelectorAll('button').forEach(btn => {
+
+btn.addEventListener('click', () => {
+
+document.getElementById('card-color').value = btn.dataset.color;
+
+renderColorSwatches(btn.dataset.color);
+
+});
+
+});
+
+}
+
+
+
+function openCardModal(editId = null) {
+
+renderCategorySelectOptions();
+
+const modal = document.getElementById('card-modal');
+
+const modalTitle = document.getElementById('modal-title');
+
+const idInput = document.getElementById('edit-card-id');
+
+const catInput = document.getElementById('card-category');
+
+const titleInput = document.getElementById('card-title');
+
+const subInput = document.getElementById('card-subtitle');
+
+const urlInput = document.getElementById('card-url');
+
+const colorInput = document.getElementById('card-color');
+
+const deleteBtn = document.getElementById('modal-delete-card-btn');
+
+
+
+if (editId) {
+
+const existing = siteData.find(item => item.id === editId);
+
+if (!existing) return;
+
+modalTitle.textContent = 'Edit Placard';
+
+idInput.value = existing.id;
+
+catInput.value = existing.category;
+
+titleInput.value = existing.title;
+
+subInput.value = existing.subtitle;
+
+urlInput.value = existing.url;
+
+colorInput.value = existing.color || '#15803d';
+
+deleteBtn.classList.remove('hidden');
+
+} else {
+
+modalTitle.textContent = 'Add New Placard';
+
+idInput.value = '';
+
+const fallbackCat = categories.find(c => c.id !== 'all')?.id || 'financial';
+
+catInput.value = activeCategory === 'all' ? fallbackCat : activeCategory;
+
+titleInput.value = '';
+
+subInput.value = '';
+
+urlInput.value = '';
+
+colorInput.value = '#15803d';
+
+deleteBtn.classList.add('hidden');
+
+}
+
+
+
+renderColorSwatches(colorInput.value);
+
+modal.classList.remove('hidden');
+
+modal.classList.add('flex');
+
+setTimeout(() => titleInput.focus(), 50);
+
+}
+
+
+
+function closeCardModal() {
+
+const modal = document.getElementById('card-modal');
+
+modal.classList.add('hidden');
+
+modal.classList.remove('flex');
+
+}
+
+
+
+let pendingConfirmAction = null;
+
+
+
+function openConfirmModal(title, message, onConfirm) {
+
+const modal = document.getElementById('confirm-modal');
+
+document.getElementById('confirm-modal-title').textContent = title;
+
+document.getElementById('confirm-modal-message').textContent = message;
+
+pendingConfirmAction = onConfirm;
+
+modal.classList.remove('hidden');
+
+modal.classList.add('flex');
+
+}
+
+
+
+function closeConfirmModal() {
+
+const modal = document.getElementById('confirm-modal');
+
+modal.classList.add('hidden');
+
+modal.classList.remove('flex');
+
+pendingConfirmAction = null;
+
+}
+
+
+
+function slugifyCategory(label) {
+
+return label
+
+.toLowerCase()
+
+.replace(/&/g, 'and')
+
+.replace(/[^a-z0-9]+/g, '-')
+
+.replace(/^-+|-+$/g, '') || 'category';
+
+}
+
+
+
+function renderIconSwatches(selectedIcon) {
+
+const container = document.getElementById('icon-swatches');
+
+container.innerHTML = CATEGORY_ICONS.map(icon => `
+
+<button
+
+type="button"
+
+data-icon="${icon}"
+
+class="flex h-8 w-8 items-center justify-center rounded-lg border text-base transition ${
+
+icon === selectedIcon
+
+? 'border-emerald-400 bg-emerald-500/30 scale-105'
+
+: 'border-emerald-800/80 bg-[#0d1c14] hover:border-emerald-600'
+
+}"
+
+>${icon}</button>
+
+`).join('');
+
+
+
+container.querySelectorAll('button').forEach(btn => {
+
+btn.addEventListener('click', () => {
+
+document.getElementById('new-cat-icon').value = btn.dataset.icon;
+
+renderIconSwatches(btn.dataset.icon);
+
+});
+
+});
+
+}
+
+
+
+function openCatModal() {
+
+const modal = document.getElementById('cat-modal');
+
+const labelInput = document.getElementById('new-cat-label');
+
+const iconInput = document.getElementById('new-cat-icon');
+
+const preview = document.getElementById('new-cat-hash-preview');
+
+
+
+labelInput.value = '';
+
+iconInput.value = '📁';
+
+preview.textContent = '#category';
+
+renderIconSwatches('📁');
+
+
+
+modal.classList.remove('hidden');
+
+modal.classList.add('flex');
+
+setTimeout(() => labelInput.focus(), 50);
+
+}
+
+
+
+function closeCatModal() {
+
+const modal = document.getElementById('cat-modal');
+
+modal.classList.add('hidden');
+
+modal.classList.remove('flex');
+
+}
+
+
+
+function openExportModal() {
+
+const modal = document.getElementById('export-modal');
+
+const codeArea = document.getElementById('export-code-area');
+
+const feedback = document.getElementById('copy-feedback');
+
+
+
+const formattedCats = JSON.stringify(categories, null, 6);
+
+const formattedSites = JSON.stringify(siteData, null, 6);
+
+codeArea.value = ` const DEFAULT_CATEGORIES = ${formattedCats};\n\n const DEFAULT_SITE_DATA = ${formattedSites};`;
+
+feedback.textContent = '';
+
+
+
+modal.classList.remove('hidden');
+
+modal.classList.add('flex');
+
+}
+
+
+
+function closeExportModal() {
+
+const modal = document.getElementById('export-modal');
+
+modal.classList.add('hidden');
+
+modal.classList.remove('flex');
+
+}
+
+
+
+// =========================================================================
+
+// 7. EVENT LISTENERS & INITIALIZATION
+
+// =========================================================================
+
+document.getElementById('card-form').addEventListener('submit', (e) => {
+
+e.preventDefault();
+
+const editId = document.getElementById('edit-card-id').value.trim();
+
+const category = document.getElementById('card-category').value;
+
+const title = document.getElementById('card-title').value.trim();
+
+const subtitle = document.getElementById('card-subtitle').value.trim();
+
+let url = document.getElementById('card-url').value.trim();
+
+const color = document.getElementById('card-color').value;
+
+
+
+if (!/^https?:\/\//i.test(url)) {
+
+url = 'https://' + url;
+
+}
+
+
+
+if (editId) {
+
+const idx = siteData.findIndex(item => item.id === editId);
+
+if (idx !== -1) {
+
+siteData[idx] = { ...siteData[idx], category, title, subtitle, url, color };
+
+}
+
+showToast('Placard updated');
+
+} else {
+
+siteData.push({
+
+id: 'custom-' + Date.now(),
+
+category,
+
+title,
+
+subtitle,
+
+url,
+
+color
+
+});
+
+showToast('New placard added');
+
+}
+
+
+
+saveSiteData();
+
+renderNav();
+
+renderDashboard();
+
+closeCardModal();
+
+});
+
+
+
+// Live hash preview & submit for + Category Modal
+
+document.getElementById('new-cat-label').addEventListener('input', (e) => {
+
+const slug = slugifyCategory(e.target.value);
+
+document.getElementById('new-cat-hash-preview').textContent = '#' + slug;
+
+});
+
+
+
+document.getElementById('cat-form').addEventListener('submit', (e) => {
+
+e.preventDefault();
+
+const label = document.getElementById('new-cat-label').value.trim();
+
+const icon = document.getElementById('new-cat-icon').value.trim() || '📁';
+
+if (!label) return;
+
+
+
+let baseId = slugifyCategory(label);
+
+let uniqueId = baseId;
+
+let counter = 2;
+
+while (categories.some(c => c.id === uniqueId)) {
+
+uniqueId = `${baseId}-${counter++}`;
+
+}
+
+
+
+categories.push({ id: uniqueId, label, icon });
+
+saveCategories();
+
+renderCategorySelectOptions();
+
+renderFooterHashTip();
+
+setCategory(uniqueId);
+
+closeCatModal();
+
+showToast(`Category "${label}" (#${uniqueId}) created`);
+
+});
+
+
+
+// Search Input & "/" Keyboard Shortcut
+
+const searchInput = document.getElementById('search-input');
+
+const clearSearchBtn = document.getElementById('clear-search-btn');
+
+
+
+searchInput.addEventListener('input', (e) => {
+
+searchQuery = e.target.value;
+
+clearSearchBtn.classList.toggle('hidden', !searchQuery);
+
+renderDashboard();
+
+});
+
+
+
+clearSearchBtn.addEventListener('click', () => {
+
+searchQuery = '';
+
+searchInput.value = '';
+
+clearSearchBtn.classList.add('hidden');
+
+renderDashboard();
+
+searchInput.focus();
+
+});
+
+
+
+document.addEventListener('keydown', (e) => {
+
+if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+
+e.preventDefault();
+
+searchInput.focus();
+
+} else if (e.key === 'Escape') {
+
+closeCardModal();
+
+closeCatModal();
+
+closeExportModal();
+
+closeConfirmModal();
+
+}
+
+});
+
+
+
+// Edit Mode Toggle
+
+document.getElementById('toggle-edit-btn').addEventListener('click', () => {
+
+isEditMode = !isEditMode;
+
+const btn = document.getElementById('toggle-edit-btn');
+
+const label = document.getElementById('edit-btn-label');
+
+if (isEditMode) {
+
+btn.classList.add('border-amber-400', 'bg-amber-500/20', 'text-amber-200');
+
+label.textContent = 'Done';
+
+} else {
+
+btn.classList.remove('border-amber-400', 'bg-amber-500/20', 'text-amber-200');
+
+label.textContent = 'Edit';
+
+}
+
+renderNav();
+
+renderDashboard();
+
+});
+
+
+
+// Modal Triggers
+
+document.getElementById('open-add-modal-btn').addEventListener('click', () => openCardModal());
+
+document.getElementById('close-card-modal-btn').addEventListener('click', closeCardModal);
+
+document.getElementById('cancel-card-modal-btn').addEventListener('click', closeCardModal);
+
+document.getElementById('modal-delete-card-btn').addEventListener('click', () => {
+
+const editId = document.getElementById('edit-card-id').value.trim();
+
+if (editId) requestDeleteCard(editId);
+
+});
+
+
+
+document.getElementById('open-cat-modal-btn').addEventListener('click', openCatModal);
+
+document.getElementById('close-cat-modal-btn').addEventListener('click', closeCatModal);
+
+document.getElementById('cancel-cat-modal-btn').addEventListener('click', closeCatModal);
+
+
+
+document.getElementById('open-export-modal-btn').addEventListener('click', openExportModal);
+
+document.getElementById('banner-export-btn').addEventListener('click', openExportModal);
+
+document.getElementById('close-export-modal-btn').addEventListener('click', closeExportModal);
+
+document.getElementById('done-export-modal-btn').addEventListener('click', closeExportModal);
+
+
+
+// Save Sync File to "Desktop Shortcut Project" folder
+
+document.getElementById('save-sync-file-btn').addEventListener('click', async () => {
+
+const payload = JSON.stringify({
+
+exportedAt: new Date().toISOString(),
+
+categories,
+
+siteData
+
+}, null, 2);
+
+
+
+// Use Chrome's native Save File Picker when supported (lets you pick Desktop Shortcut Project directly)
+
+if (window.showSaveFilePicker) {
+
+try {
+
+const handle = await window.showSaveFilePicker({
+
+suggestedName: 'launchpad-sync.json',
+
+types: [{
+
+description: 'Launchpad Sync File',
+
+accept: { 'application/json': ['.json', '.txt'] }
+
+}]
+
+});
+
+const writable = await handle.createWritable();
+
+await writable.write(payload);
+
+await writable.close();
+
+document.getElementById('copy-feedback').textContent = 'Saved launchpad-sync.json to folder!';
+
+showToast('Sync file saved to folder!');
+
+return;
+
+} catch (err) {
+
+if (err.name === 'AbortError') return; // User closed picker
+
+// Fall back to standard download if blocked in sandboxed iframe
+
+}
+
+}
+
+
+
+const blob = new Blob([payload], { type: 'application/json' });
+
+const url = URL.createObjectURL(blob);
+
+const a = document.createElement('a');
+
+a.href = url;
+
+a.download = 'launchpad-sync.json';
+
+document.body.appendChild(a);
+
+a.click();
+
+document.body.removeChild(a);
+
+URL.revokeObjectURL(url);
+
+document.getElementById('copy-feedback').textContent = 'Downloaded launchpad-sync.json!';
+
+showToast('Sync file downloaded!');
+
+});
+
+
+
+// Load Sync File on Desktop
+
+const syncFileInput = document.getElementById('sync-file-input');
+
+document.getElementById('load-sync-file-btn').addEventListener('click', () => {
+
+syncFileInput.value = '';
+
+syncFileInput.click();
+
+});
+
+
+
+syncFileInput.addEventListener('change', (e) => {
+
+const file = e.target.files && e.target.files[0];
+
+if (!file) return;
+
+const reader = new FileReader();
+
+reader.onload = (ev) => {
+
+try {
+
+const parsed = JSON.parse(ev.target.result);
+
+if (!Array.isArray(parsed.categories) || !Array.isArray(parsed.siteData)) {
+
+throw new Error('Invalid sync file format');
+
+}
+
+categories = parsed.categories;
+
+siteData = parsed.siteData;
+
+saveCategories();
+
+saveSiteData();
+
+activeCategory = 'all';
+
+renderCategorySelectOptions();
+
+renderFooterHashTip();
+
+renderNav();
+
+renderDashboard();
+
+closeExportModal();
+
+showToast(`Loaded ${siteData.length} cards from sync file!`);
+
+} catch (err) {
+
+document.getElementById('copy-feedback').textContent = 'Could not read sync file—check format.';
+
+}
+
+};
+
+reader.readAsText(file);
+
+});
+
+
+
+document.getElementById('copy-export-code-btn').addEventListener('click', () => {
+
+const codeArea = document.getElementById('export-code-area');
+
+codeArea.select();
+
+codeArea.setSelectionRange(0, 99999);
+
+try {
+
+document.execCommand('copy');
+
+document.getElementById('copy-feedback').textContent = 'Copied to clipboard!';
+
+showToast('Config copied for GitHub!');
+
+} catch (err) {
+
+document.getElementById('copy-feedback').textContent = 'Press Ctrl+C to copy';
+
+}
+
+});
+
+
+
+document.getElementById('cancel-confirm-btn').addEventListener('click', closeConfirmModal);
+
+document.getElementById('accept-confirm-btn').addEventListener('click', () => {
+
+if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+
+closeConfirmModal();
+
+});
+
+
+
+// Reset Local Changes
+
+document.getElementById('reset-local-btn').addEventListener('click', () => {
+
+localStorage.removeItem(STORAGE_KEY);
+
+localStorage.removeItem(CATEGORIES_STORAGE_KEY);
+
+categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+
+siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+
+activeCategory = 'all';
+
+updateLocalBannerVisibility();
+
+renderCategorySelectOptions();
+
+renderFooterHashTip();
+
+renderNav();
+
+renderDashboard();
+
+showToast('Reset to default categories & cards');
+
+});
+
+
+
+document.getElementById('empty-reset-btn').addEventListener('click', () => {
+
+searchQuery = '';
+
+searchInput.value = '';
+
+clearSearchBtn.classList.add('hidden');
+
+setCategory('all');
+
+});
+
+
+
+// Initial Boot
+
+updateLocalBannerVisibility();
+
+renderCategorySelectOptions();
+
+renderFooterHashTip();
+
+renderNav();
+
+renderDashboard();
+
+</script>
+
+</body>
+
+</html>
+
+Good news—the code you just pasted is 100% complete, clean, and intact from <!DOCTYPE html> all the way down to </html>. That gives us a clean slate to get both your laptop and desktop working immediately.
+
+Here is the quickest way to reset everything and get your My Business's category back without any copy-paste headaches:
+
+Step 1: Restore the Working File on GitHub
+Open your repository on GitHub ([github.com/mberggren241/Launchpad](https://github.com/mberggren241/Launchpad)), click index.html, and click the pencil icon (Edit this file) in the top-right corner.
+
+Click inside the GitHub code box, press Ctrl + A (Select All), and press Backspace or Delete so the box is completely empty.
+
+Copy the entire HTML code you just shared in your message above (from <!DOCTYPE html> through </html>), paste it into GitHub (Ctrl + V), and click the green Commit changes... button.
+
+Wait about 30–45 seconds for GitHub Pages to finish publishing.
+
+Step 2: Check Your Browser on Both Computers
+Once GitHub finishes publishing:
+
+Open [https://mberggren241.github.io/Launchpad/](https://mberggren241.github.io/Launchpad/) and press Ctrl + Shift + R (hard refresh) so Chrome clears out that old broken page from its cache.
+
+Your green dashboard will load right back up!
+
+If you are on your desktop right now: Your desktop browser very likely still has your My Business's category and Redbubble card saved inside its local browser memory. Once the green dashboard loads, check if My Business's is already sitting there—if it is, you can click GitHub / Sync → Save Sync File to Folder (or Copy GitHub Code) to save it safely.
+
+Let me know once you paste that clean code back into GitHub and hit Ctrl + Shift + R—we can walk through adding My Business's cleanly right after if needed!
+
+Okay, I was able to use a JSON file and load it on my laptop and it brought in my business, so I'm all good there. But how do I make this you have local browser changes click GitHub sync save to go away once I've accomplished what I need to accomplish?
+
+That amber "You have local browser changes..." banner stays visible whenever the cards or categories stored in your browser's memory (localStorage) differ from the master DEFAULT_CATEGORIES and DEFAULT_SITE_DATA hardcoded inside your index.html file on GitHub.
+
+Loading a JSON file updates your browser's local memory immediately, which is why your laptop still thinks it has "unsaved local changes" compared to the older starter list on GitHub.
+
+How to Make the Amber Banner Disappear Permanently
+To clear the banner while keeping your new My Business's category on both computers, update the master code on GitHub so GitHub matches your current screen:
+
+1
+Copy Your Updated Config Code
+10 sec
+On your laptop's Launchpad page, click Sync / Backup Now on the amber banner (or GitHub / Sync at the top) and click Copy GitHub Code.
+
+2
+Open index.html on GitHub
+15 sec
+Go to [github.com/mberggren241/Launchpad](https://github.com/mberggren241/Launchpad), click index.html, and click the pencil icon (Edit this file) in the top-right corner.
+
+3
+Replace the Default Data Lists
+30 sec
+Scroll down to the <script> section and highlight from const DEFAULT_CATEGORIES = [ down through the closing ]; of DEFAULT_SITE_DATA—leaving all HTML above <script> and all functions below DEFAULT_SITE_DATA untouched—then paste (Ctrl + V).
+Verification: Confirm <!DOCTYPE html> is still at line 1 and </html> is still at the very bottom.
+
+4
+Commit and Hard Refresh
+45 sec
+Click Commit changes..., wait ~30–45 seconds for GitHub Pages to publish, then return to your Launchpad tab and press Ctrl + Shift + R.
+Verification: The page reloads with your My Business's category intact and the amber warning banner completely gone.
+
+(Note: Once you do this, open the Launchpad on your desktop as well and press Ctrl + Shift + R—or click Reset to Default if your desktop still shows an old banner—so both machines pull directly from GitHub with zero banners.)
+
+I did steps one through four. I thought perfectly, and this is what I get now after the changes were committed.
+
+Look closely at your screenshot—the HTML header, green theme, search bar, and buttons all loaded, and the amber banner is gone! The only reason the category pills at the top and the placard grid in the middle didn't draw is a tiny JavaScript syntax error inside the DEFAULT_CATEGORIES or DEFAULT_SITE_DATA block you just pasted (most likely a missing comma, bracket ], or quote mark right where the two blocks meet). When JavaScript hits one syntax typo in those two arrays, it stops right before running renderNav() and renderDashboard().   
+image_64cc0b.png
+
+How to Spot & Fix the Typo in 30 Seconds
+See the exact line number in Chrome:
+
+Right on that green mberggren241.github.io/Launchpad/ page, press F12 (or Ctrl + Shift + J) to open Chrome's Console.   
+image_64cc0b.png
+
+Look for the red error message (for example, Uncaught SyntaxError: Unexpected identifier or Unexpected token)—on the far right of that red line, it will show index.html:435 (the exact line number of the typo).
+
+Check the most common culprit on GitHub:
+
+Open index.html on GitHub ([github.com/mberggren241/Launchpad](https://github.com/mberggren241/Launchpad)) and click the pencil icon (Edit this file).
+
+Scroll down to const DEFAULT_CATEGORIES = [ and const DEFAULT_SITE_DATA = [:
+
+Make sure DEFAULT_CATEGORIES ends with ]; before const DEFAULT_SITE_DATA = [ starts.
+
+Make sure DEFAULT_SITE_DATA ends with ]; before const BADGE_COLORS = [ starts.
+
+Check your My Business's label: if you typed an apostrophe (My Business's) inside single quotes 'My Business's', JavaScript sees that second apostrophe as the end of the text! Double quotes ("My Business's")—which Copy GitHub Code uses—are safe, so check that there isn't an unescaped single quote or a duplicate const DEFAULT_CATEGORIES line left over from the earlier list.
+
+Fix, Commit & Refresh:
+
+Fix that line on GitHub, click Commit changes..., wait ~30 seconds, and press Ctrl + Shift + R on your Launchpad tab.
+
+If you'd like, paste lines 425 through 475 from your GitHub index.html here (or tell me the red error line from Ctrl + Shift + J) and I'll point straight to the exact character to fix!
+
+That red error message tells us the exact problem down to the character:
+
+Uncaught SyntaxError: Identifier 'DEFAULT_SITE_DATA' has already been declared at line 621.   
+image_64d042.png
+
+When you pasted your copied code into GitHub, the original const DEFAULT_SITE_DATA = [ block lower down around line 621 wasn't highlighted and deleted—so DEFAULT_SITE_DATA ended up listed twice in the file. JavaScript blocks the page from rendering whenever a const variable name appears more than once.   
+image_64d042.png
+
+Exact 30-Second Fix on GitHub
+Open index.html in your repository ([github.com/mberggren241/Launchpad](https://github.com/mberggren241/Launchpad)) and click the pencil icon (Edit this file).
+
+Scroll down to line 621 (right around where the error pointed). You will see the second, leftover const DEFAULT_SITE_DATA = [ block (and possibly leftover BADGE_COLORS or CATEGORY_ICONS right below it—keep BADGE_COLORS and CATEGORY_ICONS, only delete the duplicate DEFAULT_SITE_DATA!).   
+image_64d042.png
+
+Highlight that entire second const DEFAULT_SITE_DATA = [ ... ]; block—starting at const DEFAULT_SITE_DATA = [ on line 621 and stopping right at its closing ]; just above const BADGE_COLORS = [—and press Delete (or Backspace).   
+image_64d042.png
+
+Quick check before saving: make sure const DEFAULT_CATEGORIES = [ and const DEFAULT_SITE_DATA = [ each appear only once in the file (up around lines 426–620), followed immediately by const BADGE_COLORS = [.
+
+Click the green Commit changes... button, wait ~30 seconds, and press Ctrl + Shift + R on your mberggren241.github.io/Launchpad/ tab.
+
+Your green dashboard, category tabs, and My Business's placards will load right up with zero banners!
+
+What line numbers should I delete?
+
+Delete lines 621 through 648.   
+image_64d447.png
+
+Start at line 621: const DEFAULT_SITE_DATA = [
+
+End at line 648: ];
+
+
+image_64d447.png
+Leave line 620 (];, which closes your updated DEFAULT_SITE_DATA above it) and line 650 (const BADGE_COLORS = [) untouched. Once you delete lines 621–648 and click Commit changes..., wait about 30 seconds and press Ctrl + Shift + R on your Launchpad page.   
+image_64d447.png
+
+Okay, I've got the syncing going on just fine between the laptop and the desktop, and I tested both of them, but I still have the banner, and I just completed a backup from my desktop to my laptop successfully.
+
+That makes total sense! Seeing your screenshot (#my-business-s with Redbubble and test loaded cleanly) tells us exactly why that amber banner is still sitting there.   
+image_65393d.png
+
+When you loaded the JSON sync file onto your laptop, your browser saved those cards into its local memory (localStorage). Meanwhile, the code inside your index.html on GitHub still has your older list (before you added the test card—or with a tiny difference like an extra space or field order), so the page compares its local browser memory to GitHub's hardcoded defaults and says, "Hey, your browser has something newer than GitHub!"
+
+How to Make the Banner Disappear Completely (2 Quick Ways)
+Option A: Sync GitHub to Match Your Current Screen (Recommended)
+Do this if you want Redbubble and test (and any other new cards) saved permanently on GitHub so you never need the JSON file again:
+
+Click Sync / Backup Now on that amber banner (or GitHub / Sync at the top) and click Copy GitHub Code.   
+image_65393d.png
+
+Open index.html on GitHub ([github.com/mberggren241/Launchpad](https://github.com/mberggren241/Launchpad)), click the pencil icon (Edit this file), and replace the existing DEFAULT_CATEGORIES and DEFAULT_SITE_DATA arrays with what you just copied (making sure there is only one copy of each, right above const BADGE_COLORS = [).
+
+Click Commit changes..., wait ~30 seconds, and press Ctrl + Shift + R on your Launchpad page.
+
+(Important final step) Because your browser still has the JSON import cached in localStorage, if the banner lingers after refreshing, click Reset to Default on the right end of the amber banner—since GitHub now holds your exact same list, your cards stay put and the banner vanishes.   
+image_65393d.png
+
+Option B: Let Chrome Ignore the Banner When Using JSON File Sync
+If you prefer syncing via your launchpad-sync.json file instead of editing GitHub every time you add a card, we can add a small × (Dismiss) button to that amber bar—or disable the banner entirely—in your index.html so it doesn't nag you every time you import a JSON file.
+
+Would you like to push this final update to GitHub so the banner clears naturally, or would you like me to give you the quick code tweak to add a dismiss button (or turn off that banner)?
+
+This is what I messed up before and it took us 15-20 minutes to correct. Here is the entire index file. Could you make the changes you're describing in number two and then let me have the new index.html file back and I'll load that into GitHub?<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Quick Launchpad — Personal Portal</title>
+
+<!-- Tailwind CSS -->
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Font: Inter -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+
+body {
+
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+background-color: #112218;
+
+background-image:
+
+radial-gradient(circle at 15% 10%, rgba(34, 84, 56, 0.45) 0%, transparent 45%),
+
+radial-gradient(circle at 85% 90%, rgba(20, 56, 37, 0.5) 0%, transparent 50%);
+
+color: #f0f5f2;
+
+min-height: 100vh;
+
+}
+
+
+
+/* Compact Scorecard Placard Styling */
+
+.placard-card {
+
+background-color: #f8faf9;
+
+border-radius: 14px;
+
+border: 1px solid rgba(255, 255, 255, 0.14);
+
+box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+
+transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+
+box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+
+background-color 0.16s ease;
+
+}
+
+
+
+.placard-card:hover {
+
+transform: translateY(-2px);
+
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+
+background-color: #ffffff;
+
+}
+
+
+
+.placard-card:active {
+
+transform: translateY(0px);
+
+}
+
+
+
+/* Drag & Drop Reorder States */
+
+.placard-wrapper.dragging {
+
+opacity: 0.45;
+
+transform: scale(0.98);
+
+}
+
+
+
+.placard-wrapper.drag-over .placard-card {
+
+outline: 2px dashed #34d399;
+
+outline-offset: 2px;
+
+background-color: #ecfdf5;
+
+}
+
+
+
+/* Category Header Banner (Inspired by Scorecard Section Header) */
+
+.category-banner {
+
+background: linear-gradient(90deg, rgba(13, 33, 22, 0.92) 0%, rgba(20, 48, 33, 0.88) 100%);
+
+border: 1px solid rgba(110, 200, 145, 0.22);
+
+border-radius: 12px;
+
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+
+}
+
+
+
+/* Custom Scrollbar */
+
+::-webkit-scrollbar {
+
+width: 8px;
+
+height: 8px;
+
+}
+
+::-webkit-scrollbar-track {
+
+background: #0d1b13;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+background: #274936;
+
+border-radius: 9999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+background: #36634a;
+
+}
+
+</style>
+
+</head>
+
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+
+
+<!-- Top Navigation & Control Bar -->
+
+<header class="sticky top-0 z-30 border-b border-emerald-900/60 bg-[#0d1c14]/95 backdrop-blur-md">
+
+<div class="mx-auto max-w-[1440px] px-4 py-2.5 sm:px-6">
+
+<div class="flex flex-wrap items-center justify-between gap-2.5">
+
+
+
+<!-- Category Tabs (Supports Chrome New Tab Hash Routing: #financial, #work, #golf, #shopping) -->
+
+<nav id="category-nav" aria-label="Categories" class="flex flex-wrap items-center gap-1.5">
+
+<!-- Populated dynamically via JS -->
+
+</nav>
+
+
+
+<!-- Right Controls: Instant Search + Edit Toggle + Add Card + Export -->
+
+<div class="flex flex-wrap items-center gap-2">
+
+<!-- Instant Filter Input -->
+
+<div class="relative">
+
+<svg class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-emerald-300/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+
+</svg>
+
+<input
+
+id="search-input"
+
+type="text"
+
+placeholder="Filter sites... ( / )"
+
+class="w-36 rounded-lg border border-emerald-800/70 bg-[#142b1f] py-1.5 pl-8 pr-6 text-xs text-emerald-50 placeholder-emerald-300/50 outline-none transition focus:w-48 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 sm:w-44"
+
+/>
+
+<button
+
+id="clear-search-btn"
+
+type="button"
+
+title="Clear search"
+
+class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-emerald-300/70 hover:text-white"
+
+>
+
+<svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+
+<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+
+</svg>
+
+</button>
+
+</div>
+
+
+
+<!-- Edit Mode Toggle -->
+
+<button
+
+id="toggle-edit-btn"
+
+type="button"
+
+title="Toggle Edit / Delete buttons on cards"
+
+class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-800/80 bg-[#152e21] px-2.5 py-1.5 text-xs font-medium text-emerald-200 transition hover:border-emerald-600 hover:bg-[#1b3a2a]"
+
+>
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+
+</svg>
+
+<span id="edit-btn-label">Edit</span>
+
+</button>
+
+
+
+<!-- + Add Card Button -->
+
+<button
+
+id="open-add-modal-btn"
+
+type="button"
+
+class="inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-emerald-950 shadow-sm transition hover:bg-emerald-400 active:scale-[0.99]"
+
+>
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+
+</svg>
+
+<span>Add Card</span>
+
+</button>
+
+
+
+<!-- + Category Button -->
+
+<button
+
+id="open-cat-modal-btn"
+
+type="button"
+
+title="Create a new category tab & shortcut hash"
+
+class="inline-flex items-center gap-1 rounded-lg border border-emerald-500/50 bg-emerald-500/15 px-2.5 py-1.5 text-xs font-semibold text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-500/25 hover:text-white active:scale-[0.99]"
+
+>
+
+<svg class="h-3.5 w-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+
+</svg>
+
+<span>Category</span>
+
+</button>
+
+
+
+<!-- GitHub Config Export Button -->
+
+<button
+
+id="open-export-modal-btn"
+
+type="button"
+
+title="Sync via folder file or copy config for GitHub"
+
+class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700/80 bg-[#163123] px-2.5 py-1.5 text-xs font-medium text-emerald-100 transition hover:border-emerald-500 hover:bg-[#1e422f]"
+
+>
+
+<svg class="h-3.5 w-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+
+</svg>
+
+<span class="hidden sm:inline">GitHub / Sync</span>
+
+</button>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<!-- Main Content Container -->
+
+<main class="mx-auto max-w-[1440px] px-4 py-4 sm:px-6">
+
+<!-- Local Changes Notice Banner (Shown when unsaved local edits exist) -->
+
+<div id="local-changes-banner" class="mb-3 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/30 bg-amber-950/50 px-3.5 py-2 text-xs text-amber-200">
+
+<div class="flex items-center gap-2">
+
+<span class="inline-block h-2 w-2 rounded-full bg-amber-400"></span>
+
+<span>You have local browser changes. Click <strong>GitHub / Sync</strong> to save a backup file to your <strong>Desktop Shortcut Project</strong> folder or update GitHub.</span>
+
+</div>
+
+<div class="flex items-center gap-2">
+
+<button id="banner-export-btn" type="button" class="rounded-md bg-amber-400/20 px-2.5 py-1 font-semibold text-amber-100 hover:bg-amber-400/30">
+
+Sync / Backup Now
+
+</button>
+
+<button id="reset-local-btn" type="button" class="rounded-md px-2 py-1 text-amber-300/80 hover:bg-amber-900/50 hover:text-amber-100">
+
+Reset to Default
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- Placard Grid Sections Mount Point -->
+
+<div id="dashboard-sections" class="space-y-4">
+
+<!-- Rendered dynamically by JS -->
+
+</div>
+
+
+
+<!-- Empty Filter State -->
+
+<div id="empty-state" class="hidden rounded-2xl border border-emerald-800/60 bg-[#0e1f16]/80 py-12 text-center">
+
+<p class="text-sm font-medium text-emerald-200">No matching sites found.</p>
+
+<p class="mt-1 text-xs text-emerald-400/75">Try clearing your search filter or adding a new placard.</p>
+
+<button id="empty-reset-btn" type="button" class="mt-3 rounded-lg bg-emerald-500/20 px-3 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/30">
+
+Show All Cards
+
+</button>
+
+</div>
+
+
+
+<!-- Subtle Footer with Hash Shortcut Tip -->
+
+<footer class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-emerald-900/50 pt-3 text-[11px] text-emerald-400/65">
+
+<div id="footer-hash-tip">
+
+Chrome Shortcut Tip: Point shortcuts directly to <code class="rounded bg-emerald-950/90 px-1.5 py-0.5 text-emerald-300">#financial</code>, <code class="rounded bg-emerald-950/90 px-1.5 py-0.5 text-emerald-300">#work</code>, <code class="rounded bg-emerald-950/90 px-1.5 py-0.5 text-emerald-300">#golf</code>, or <code class="rounded bg-emerald-950/90 px-1.5 py-0.5 text-emerald-300">#shopping</code>
+
+</div>
+
+<div id="card-counter-summary"></div>
+
+</footer>
+
+</main>
+
+
+
+<!-- ADD CATEGORY MODAL -->
+
+<div id="cat-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+
+<div class="w-full max-w-md rounded-2xl border border-emerald-700/60 bg-[#12261b] p-5 text-emerald-50 shadow-2xl">
+
+<div class="flex items-center justify-between border-b border-emerald-800/70 pb-3">
+
+<h2 class="text-base font-bold text-white">Add New Category</h2>
+
+<button id="close-cat-modal-btn" type="button" class="rounded-lg p-1 text-emerald-300/70 hover:bg-emerald-900/60 hover:text-white">
+
+<svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+
+<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+
+</svg>
+
+</button>
+
+</div>
+
+
+
+<form id="cat-form" class="mt-4 space-y-3.5">
+
+<!-- Category Name -->
+
+<div>
+
+<label for="new-cat-label" class="block text-xs font-semibold text-emerald-200">Category Name</label>
+
+<input id="new-cat-label" type="text" required placeholder="e.g., Health & Medical" class="mt-1 w-full rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-2 text-sm text-white placeholder-emerald-500/50 outline-none focus:border-emerald-400" />
+
+<p class="mt-1 text-[11px] text-emerald-300/75">
+
+Chrome New Tab URL Hash: <code id="new-cat-hash-preview" class="rounded bg-emerald-950 px-1.5 py-0.5 text-emerald-300">#category</code>
+
+</p>
+
+</div>
+
+
+
+<!-- Category Icon Picker -->
+
+<div>
+
+<label class="block text-xs font-semibold text-emerald-200">Choose an Icon</label>
+
+<div id="icon-swatches" class="mt-1.5 flex flex-wrap items-center gap-1.5">
+
+<!-- Icon buttons injected via JS -->
+
+</div>
+
+<input id="new-cat-icon" type="text" maxlength="4" value="📁" class="mt-2 w-20 rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-1.5 text-center text-sm text-white outline-none focus:border-emerald-400" title="Or type/paste any emoji" />
+
+</div>
+
+
+
+<!-- Form Actions -->
+
+<div class="flex items-center justify-end gap-2 border-t border-emerald-800/70 pt-3.5">
+
+<button id="cancel-cat-modal-btn" type="button" class="rounded-xl border border-emerald-700/70 px-3.5 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/50">
+
+Cancel
+
+</button>
+
+<button type="submit" class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-emerald-950 shadow-md hover:bg-emerald-400">
+
+Create Category
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<!-- ADD / EDIT CARD MODAL -->
+
+<div id="card-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+
+<div class="w-full max-w-md rounded-2xl border border-emerald-700/60 bg-[#12261b] p-5 text-emerald-50 shadow-2xl">
+
+<div class="flex items-center justify-between border-b border-emerald-800/70 pb-3">
+
+<h2 id="modal-title" class="text-base font-bold text-white">Add New Placard</h2>
+
+<button id="close-card-modal-btn" type="button" class="rounded-lg p-1 text-emerald-300/70 hover:bg-emerald-900/60 hover:text-white">
+
+<svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+
+<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+
+</svg>
+
+</button>
+
+</div>
+
+
+
+<form id="card-form" class="mt-4 space-y-3.5">
+
+<input type="hidden" id="edit-card-id" />
+
+
+
+<!-- Category Select -->
+
+<div>
+
+<label for="card-category" class="block text-xs font-semibold text-emerald-200">Category</label>
+
+<select id="card-category" required class="mt-1 w-full rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-2 text-sm text-white outline-none focus:border-emerald-400">
+
+<!-- Populated dynamically via JS -->
+
+</select>
+
+</div>
+
+
+
+<!-- Site Title -->
+
+<div>
+
+<label for="card-title" class="block text-xs font-semibold text-emerald-200">Site Name</label>
+
+<input id="card-title" type="text" required placeholder="e.g., Fidelity" class="mt-1 w-full rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-2 text-sm text-white placeholder-emerald-500/50 outline-none focus:border-emerald-400" />
+
+</div>
+
+
+
+<!-- Subtitle -->
+
+<div>
+
+<label for="card-subtitle" class="block text-xs font-semibold text-emerald-200">Short Subtitle</label>
+
+<input id="card-subtitle" type="text" required placeholder="e.g., 401(k) & Brokerage" class="mt-1 w-full rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-2 text-sm text-white placeholder-emerald-500/50 outline-none focus:border-emerald-400" />
+
+</div>
+
+
+
+<!-- Website URL -->
+
+<div>
+
+<label for="card-url" class="block text-xs font-semibold text-emerald-200">Website URL</label>
+
+<input id="card-url" type="text" required placeholder="https://www.fidelity.com" class="mt-1 w-full rounded-xl border border-emerald-700/70 bg-[#0d1c14] px-3 py-2 text-sm text-white placeholder-emerald-500/50 outline-none focus:border-emerald-400" />
+
+</div>
+
+
+
+<!-- Badge Accent Color -->
+
+<div>
+
+<label class="block text-xs font-semibold text-emerald-200">Badge Accent Color</label>
+
+<div id="color-swatches" class="mt-1.5 flex flex-wrap items-center gap-2">
+
+<!-- Swatches injected by JS -->
+
+</div>
+
+<input type="hidden" id="card-color" value="#15803d" />
+
+</div>
+
+
+
+<!-- Form Actions -->
+
+<div class="flex items-center justify-between gap-2 border-t border-emerald-800/70 pt-3.5">
+
+<button id="modal-delete-card-btn" type="button" class="hidden inline-flex items-center gap-1 rounded-xl border border-rose-500/40 bg-rose-950/60 px-3 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-800/70 hover:text-white">
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+
+</svg>
+
+<span>Delete Card</span>
+
+</button>
+
+<div class="ml-auto flex items-center gap-2">
+
+<button id="cancel-card-modal-btn" type="button" class="rounded-xl border border-emerald-700/70 px-3.5 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/50">
+
+Cancel
+
+</button>
+
+<button type="submit" class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-emerald-950 shadow-md hover:bg-emerald-400">
+
+Save Placard
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<!-- CONFIRM DELETE MODAL (Replaces browser confirm() cleanly) -->
+
+<div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+
+<div class="w-full max-w-sm rounded-2xl border border-rose-500/40 bg-[#14241c] p-5 text-emerald-50 shadow-2xl">
+
+<div class="flex items-start gap-3">
+
+<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400">
+
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+
+</svg>
+
+</div>
+
+<div>
+
+<h3 id="confirm-modal-title" class="text-sm font-bold text-white">Delete Item?</h3>
+
+<p id="confirm-modal-message" class="mt-1 text-xs leading-relaxed text-emerald-200/80">Are you sure you want to remove this?</p>
+
+</div>
+
+</div>
+
+<div class="mt-4 flex items-center justify-end gap-2 border-t border-emerald-800/60 pt-3">
+
+<button id="cancel-confirm-btn" type="button" class="rounded-xl border border-emerald-700/70 px-3.5 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/50">
+
+Cancel
+
+</button>
+
+<button id="accept-confirm-btn" type="button" class="rounded-xl bg-rose-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-rose-500">
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- GITHUB SYNC / EXPORT MODAL -->
+
+<div id="export-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+
+<div class="w-full max-w-lg rounded-2xl border border-emerald-700/60 bg-[#12261b] p-5 text-emerald-50 shadow-2xl">
+
+<div class="flex items-center justify-between border-b border-emerald-800/70 pb-3">
+
+<h2 class="text-base font-bold text-white">Sync Across Devices</h2>
+
+<button id="close-export-modal-btn" type="button" class="rounded-lg p-1 text-emerald-300/70 hover:bg-emerald-900/60 hover:text-white">
+
+<svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+
+<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+
+</svg>
+
+</button>
+
+</div>
+
+
+
+<!-- Option 1: Folder Sync File (For Dropbox / Google Drive "Desktop Shortcut Project" folder) -->
+
+<div class="mt-3.5 rounded-xl border border-emerald-600/40 bg-[#0d1c14] p-3.5">
+
+<div class="flex items-center justify-between">
+
+<h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Option 1: Desktop Shortcut Project Folder Sync</h3>
+
+<span class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">Fastest</span>
+
+</div>
+
+<p class="mt-1 text-xs leading-relaxed text-emerald-200/80">
+
+Save <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">launchpad-sync.json</code> into your synced <strong>Desktop Shortcut Project</strong> folder (Dropbox / OneDrive / Google Drive). On your desktop, click <strong>Load Sync File</strong> to pull in your latest cards immediately.
+
+</p>
+
+<div class="mt-3 flex flex-wrap items-center gap-2">
+
+<button id="save-sync-file-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-emerald-950 shadow-sm hover:bg-emerald-400">
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+
+</svg>
+
+<span>Save Sync File to Folder</span>
+
+</button>
+
+<button id="load-sync-file-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25">
+
+<svg class="h-3.5 w-3.5 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+
+</svg>
+
+<span>Load Sync File</span>
+
+</button>
+
+<input id="sync-file-input" type="file" accept=".json,.txt,application/json" class="hidden" />
+
+</div>
+
+</div>
+
+
+
+<!-- Option 2: GitHub Code Snippet -->
+
+<div class="mt-3.5">
+
+<h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Option 2: Update GitHub Master Code</h3>
+
+<p class="mt-1 text-xs leading-relaxed text-emerald-200/80">
+
+Or copy the updated block below and replace <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">DEFAULT_CATEGORIES</code> and <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">DEFAULT_SITE_DATA</code> in your GitHub <code class="rounded bg-emerald-950 px-1 py-0.5 text-emerald-300">index.html</code> file.
+
+</p>
+
+<textarea id="export-code-area" readonly rows="5" class="mt-2 w-full rounded-xl border border-emerald-700/70 bg-[#0b1811] p-2.5 font-mono text-[11px] text-emerald-200 outline-none focus:border-emerald-400"></textarea>
+
+</div>
+
+
+
+<div class="mt-3 flex items-center justify-between gap-2 border-t border-emerald-800/70 pt-3">
+
+<span id="copy-feedback" class="text-xs font-semibold text-emerald-400"></span>
+
+<div class="flex items-center gap-2">
+
+<button id="done-export-modal-btn" type="button" class="rounded-xl border border-emerald-700/70 px-3.5 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/50">
+
+Close
+
+</button>
+
+<button id="copy-export-code-btn" type="button" class="rounded-xl bg-emerald-500/20 border border-emerald-500/50 px-3.5 py-1.5 text-xs font-bold text-emerald-200 hover:bg-emerald-500/30">
+
+Copy GitHub Code
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Toast Notification -->
+
+<div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 rounded-xl border border-emerald-400/40 bg-[#0c1c13] px-4 py-2.5 text-xs font-semibold text-emerald-100 opacity-0 shadow-xl transition-all duration-200">
+
+Saved!
+
+</div>
+
+
+
+<script>
+
+// =========================================================================
+
+// 1. MASTER SITE CONFIGURATION (Paste exported updates here on GitHub)
+
+// =========================================================================
+
+const DEFAULT_CATEGORIES = [
+
+{
+
+"id": "all",
+
+"label": "All Views",
+
+"icon": "✦"
+
+},
+
+{
+
+"id": "financial",
+
+"label": "Financial",
+
+"icon": "💳"
+
+},
+
+{
+
+"id": "work",
+
+"label": "Work & Tools",
+
+"icon": "💼"
+
+},
+
+{
+
+"id": "golf",
+
+"label": "Golf & Travel",
+
+"icon": "⛳"
+
+},
+
+{
+
+"id": "shopping",
+
+"label": "Shopping",
+
+"icon": "🛍️"
+
+},
+
+{
+
+"id": "my-business-s",
+
+"label": "My Business's",
+
+"icon": "🛠️"
+
+}
+
+];
+
+
+
+const DEFAULT_SITE_DATA = [
+
+{
+
+"id": "fin-1",
+
+"category": "financial",
+
+"title": "Fidelity",
+
+"subtitle": "401(k), IRA & Brokerage",
+
+"url": "https://www.fidelity.com",
+
+"color": "#15803d"
+
+},
+
+{
+
+"id": "fin-2",
+
+"category": "financial",
+
+"title": "Voya Financial",
+
+"subtitle": "Retirement & Plan Portal",
+
+"url": "https://www.voya.com",
+
+"color": "#ea580c"
+
+},
+
+{
+
+"id": "fin-3",
+
+"category": "financial",
+
+"title": "Chase Bank",
+
+"subtitle": "Checking, Savings & Cards",
+
+"url": "https://www.chase.com",
+
+"color": "#1d4ed8"
+
+},
+
+{
+
+"id": "fin-4",
+
+"category": "financial",
+
+"title": "Wells Fargo",
+
+"subtitle": "Banking & Mortgage",
+
+"url": "https://www.wellsfargo.com",
+
+"color": "#b91c1c"
+
+},
+
+{
+
+"id": "fin-5",
+
+"category": "financial",
+
+"title": "Capital One",
+
+"subtitle": "Credit Cards & Auto",
+
+"url": "https://www.capitalone.com",
+
+"color": "#0369a1"
+
+},
+
+{
+
+"id": "fin-6",
+
+"category": "financial",
+
+"title": "Vanguard",
+
+"subtitle": "Index Funds & Investments",
+
+"url": "https://investor.vanguard.com",
+
+"color": "#881337"
+
+},
+
+{
+
+"id": "wrk-1",
+
+"category": "work",
+
+"title": "IDS Intranet",
+
+"subtitle": "Company Hub & Portal",
+
+"url": "https://www.google.com",
+
+"color": "#0f766e"
+
+},
+
+{
+
+"id": "wrk-2",
+
+"category": "work",
+
+"title": "Workday",
+
+"subtitle": "HR, Payroll & Benefits",
+
+"url": "https://www.myworkday.com",
+
+"color": "#2563eb"
+
+},
+
+{
+
+"id": "wrk-3",
+
+"category": "work",
+
+"title": "SAP Concur",
+
+"subtitle": "Travel & Expense Reports",
+
+"url": "https://www.concursolutions.com",
+
+"color": "#d97706"
+
+},
+
+{
+
+"id": "wrk-4",
+
+"category": "work",
+
+"title": "Dropbox",
+
+"subtitle": "Cloud Files & Synced Docs",
+
+"url": "https://www.dropbox.com",
+
+"color": "#1d4ed8"
+
+},
+
+{
+
+"id": "wrk-5",
+
+"category": "work",
+
+"title": "Google Maps",
+
+"subtitle": "Routes, Courses & Traffic",
+
+"url": "https://maps.google.com",
+
+"color": "#16a34a"
+
+},
+
+{
+
+"id": "wrk-6",
+
+"category": "work",
+
+"title": "Google Gemini",
+
+"subtitle": "AI Workspace & Projects",
+
+"url": "https://gemini.google.com",
+
+"color": "#6d28d9"
+
+},
+
+{
+
+"id": "glf-1",
+
+"category": "golf",
+
+"title": "Carolina Springs Golf Club",
+
+"subtitle": "1680 Scuffletown Rd, Fountain Inn, SC",
+
+"url": "https://maps.google.com/?q=Carolina+Springs+Golf+Club+Fountain+Inn+SC",
+
+"color": "#15803d"
+
+},
+
+{
+
+"id": "glf-2",
+
+"category": "golf",
+
+"title": "Willow Creek Golf Club",
+
+"subtitle": "205 Sandy Run, Greer, SC",
+
+"url": "https://maps.google.com/?q=Willow+Creek+Golf+Club+Greer+SC",
+
+"color": "#047857"
+
+},
+
+{
+
+"id": "glf-3",
+
+"category": "golf",
+
+"title": "TripIt Pro",
+
+"subtitle": "Flight & Hotel Itineraries",
+
+"url": "https://www.tripit.com",
+
+"color": "#0284c7"
+
+},
+
+{
+
+"id": "glf-4",
+
+"category": "golf",
+
+"title": "Pasco County OCRS",
+
+"subtitle": "Official Records & Property",
+
+"url": "https://www.pascoclerk.com",
+
+"color": "#334155"
+
+},
+
+{
+
+"id": "shp-1",
+
+"category": "shopping",
+
+"title": "Amazon",
+
+"subtitle": "Orders, Prime & Household",
+
+"url": "https://www.amazon.com",
+
+"color": "#d97706"
+
+},
+
+{
+
+"id": "shp-2",
+
+"category": "shopping",
+
+"title": "Redbubble",
+
+"subtitle": "Print-on-Demand Shop",
+
+"url": "https://www.redbubble.com",
+
+"color": "#dc2626"
+
+},
+
+{
+
+"id": "shp-3",
+
+"category": "shopping",
+
+"title": "Amazon Merch",
+
+"subtitle": "Merch on Demand Dashboard",
+
+"url": "https://merch.amazon.com",
+
+"color": "#1e293b"
+
+},
+
+{
+
+"id": "custom-1797783142222",
+
+"category": "my-business-s",
+
+"title": "Redbubble",
+
+"subtitle": "TShirts",
+
+"url": "https://www.redbubble.com/?utm_source=google&utm_medium=cpc&utm_campaign=23540329126&utm_term=redbubble&gclsrc=aw.ds&gad_source=1&gad_campaignid=23540329126&gbraid=0AAAAADuDTRxocX6zYmOy19CMImjfovpVr&gclid=CjwKCAjw_9bWBhBGEiwAomyTIrKU8U3BeFt6-SXjDZrA2kA8McFSLjqO7aat0zulnKB6OiTyHkjQJBoCnIEQAvD_BwE",
+
+"color": "#1d4ed8"
+
+}
+
+];
+
+const BADGE_COLORS = [
+
+'#15803d', '#047857', '#0f766e', '#0369a1',
+
+'#1d4ed8', '#6d28d9', '#881337', '#b91c1c',
+
+'#ea580c', '#d97706', '#334155', '#1e293b'
+
+];
+
+
+
+const CATEGORY_ICONS = [
+
+'📁', '🏥', '🏠', '🚗', '✈️', '📰',
+
+'📺', '🎵', '🛠️', '📊', '🎓', '⭐'
+
+];
+
+
+
+const STORAGE_KEY = 'launchpad_placards_v1';
+
+const CATEGORIES_STORAGE_KEY = 'launchpad_categories_v1';
+
+
+
+// =========================================================================
+
+// 2. APPLICATION STATE
+
+// =========================================================================
+
+let categories = loadCategories();
+
+let siteData = loadSiteData();
+
+let activeCategory = getCategoryFromHash();
+
+let searchQuery = '';
+
+let isEditMode = false;
+
+let draggedCardId = null;
+
+let draggedCardCategory = null;
+
+
+
+function loadCategories() {
+
+try {
+
+const saved = localStorage.getItem(CATEGORIES_STORAGE_KEY);
+
+if (saved) {
+
+const parsed = JSON.parse(saved);
+
+if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+
+}
+
+} catch (e) {
+
+console.warn('Could not read categories from localStorage:', e);
+
+}
+
+return JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+
+}
+
+
+
+function saveCategories() {
+
+try {
+
+localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(categories));
+
+updateLocalBannerVisibility();
+
+} catch (e) {
+
+console.warn('Could not write categories to localStorage:', e);
+
+}
+
+}
+
+
+
+function loadSiteData() {
+
+try {
+
+const saved = localStorage.getItem(STORAGE_KEY);
+
+if (saved) {
+
+const parsed = JSON.parse(saved);
+
+if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+
+}
+
+} catch (e) {
+
+console.warn('Could not read localStorage:', e);
+
+}
+
+return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+
+}
+
+
+
+function saveSiteData() {
+
+try {
+
+localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+
+updateLocalBannerVisibility();
+
+} catch (e) {
+
+console.warn('Could not write localStorage:', e);
+
+}
+
+}
+
+
+
+function hasLocalModifications() {
+
+return (
+
+JSON.stringify(siteData) !== JSON.stringify(DEFAULT_SITE_DATA) ||
+
+JSON.stringify(categories) !== JSON.stringify(DEFAULT_CATEGORIES)
+
+);
+
+}
+
+
+
+function updateLocalBannerVisibility() {
+
+const banner = document.getElementById('local-changes-banner');
+
+if (hasLocalModifications()) {
+
+banner.classList.remove('hidden');
+
+banner.classList.add('flex');
+
+} else {
+
+banner.classList.add('hidden');
+
+banner.classList.remove('flex');
+
+}
+
+}
+
+
+
+// =========================================================================
+
+// 3. URL HASH ROUTING (#financial, #work, #golf, #shopping)
+
+// =========================================================================
+
+function getCategoryFromHash() {
+
+const rawHash = window.location.hash.replace('#', '').trim().toLowerCase();
+
+const validIds = categories.map(c => c.id);
+
+return validIds.includes(rawHash) ? rawHash : 'all';
+
+}
+
+
+
+function setCategory(catId) {
+
+activeCategory = catId;
+
+try {
+
+if (window.location.protocol !== 'blob:') {
+
+if (catId === 'all') {
+
+history.replaceState(null, '', window.location.pathname + window.location.search);
+
+} else {
+
+history.replaceState(null, '', '#' + catId);
+
+}
+
+}
+
+} catch (e) {
+
+// Ignore history restriction in sandboxed preview frames
+
+}
+
+renderNav();
+
+renderDashboard();
+
+}
+
+
+
+window.addEventListener('hashchange', () => {
+
+activeCategory = getCategoryFromHash();
+
+renderNav();
+
+renderDashboard();
+
+});
+
+
+
+// =========================================================================
+
+// 4. HELPERS (Domain extraction, Monogram, Favicon Fallback)
+
+// =========================================================================
+
+function extractDomain(url) {
+
+try {
+
+const normalized = url.startsWith('http') ? url : 'https://' + url;
+
+return new URL(normalized).hostname.replace(/^www\./, '');
+
+} catch {
+
+return url;
+
+}
+
+}
+
+
+
+function getInitials(title) {
+
+const words = title.trim().split(/\s+/);
+
+if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+
+return (words[0][0] + words[1][0]).toUpperCase();
+
+}
+
+
+
+function escapeHtml(str) {
+
+return String(str)
+
+.replace(/&/g, '&amp;')
+
+.replace(/</g, '&lt;')
+
+.replace(/>/g, '&gt;')
+
+.replace(/"/g, '&quot;');
+
+}
+
+
+
+function showToast(message) {
+
+const toast = document.getElementById('toast');
+
+toast.textContent = message;
+
+toast.classList.remove('opacity-0', 'translate-y-4');
+
+toast.classList.add('opacity-100', 'translate-y-0');
+
+clearTimeout(toast._timer);
+
+toast._timer = setTimeout(() => {
+
+toast.classList.add('opacity-0', 'translate-y-4');
+
+toast.classList.remove('opacity-100', 'translate-y-0');
+
+}, 2400);
+
+}
+
+
+
+// =========================================================================
+
+// 5. RENDERING NAVIGATION & COMPACT PLACARDS
+
+// =========================================================================
+
+function renderCategorySelectOptions() {
+
+const select = document.getElementById('card-category');
+
+if (!select) return;
+
+const assignable = categories.filter(c => c.id !== 'all');
+
+select.innerHTML = assignable
+
+.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.icon)} ${escapeHtml(c.label)}</option>`)
+
+.join('');
+
+}
+
+
+
+function renderFooterHashTip() {
+
+const footerTip = document.getElementById('footer-hash-tip');
+
+if (!footerTip) return;
+
+const hashes = categories
+
+.filter(c => c.id !== 'all')
+
+.map(c => `<code class="rounded bg-emerald-950/90 px-1.5 py-0.5 text-emerald-300">#${escapeHtml(c.id)}</code>`);
+
+footerTip.innerHTML = `Chrome Shortcut Tip: Point shortcuts directly to ${hashes.join(', ')}`;
+
+}
+
+
+
+function renderNav() {
+
+const nav = document.getElementById('category-nav');
+
+nav.innerHTML = categories.map(cat => {
+
+const isActive = activeCategory === cat.id;
+
+const count = cat.id === 'all'
+
+? siteData.length
+
+: siteData.filter(s => s.category === cat.id).length;
+
+const isDeletable = isEditMode && cat.id !== 'all';
+
+
+
+return `
+
+<div class="inline-flex items-center">
+
+<button
+
+type="button"
+
+data-cat="${escapeHtml(cat.id)}"
+
+class="cat-pill inline-flex items-center gap-1.5 ${isDeletable ? 'rounded-l-full pr-2' : 'rounded-full px-3'} pl-3 py-1.5 text-xs font-semibold transition ${
+
+isActive
+
+? 'bg-emerald-400 text-emerald-950 shadow-sm'
+
+: 'bg-[#152d20] text-emerald-200/85 hover:bg-[#1d3d2c] hover:text-white'
+
+}"
+
+>
+
+<span>${escapeHtml(cat.icon)}</span>
+
+<span>${escapeHtml(cat.label)}</span>
+
+<span class="rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+
+isActive ? 'bg-emerald-950/20 text-emerald-950' : 'bg-black/25 text-emerald-300/80'
+
+}">${count}</span>
+
+</button>
+
+${isDeletable ? `
+
+<button
+
+type="button"
+
+data-del-cat="${escapeHtml(cat.id)}"
+
+title="Delete ${escapeHtml(cat.label)} category"
+
+class="del-cat-btn rounded-r-full border-l border-emerald-950/30 bg-rose-900/85 px-2 py-1.5 text-xs font-bold text-rose-100 hover:bg-rose-700"
+
+>×</button>
+
+` : ''}
+
+</div>
+
+`;
+
+}).join('');
+
+
+
+nav.querySelectorAll('.cat-pill').forEach(btn => {
+
+btn.addEventListener('click', () => setCategory(btn.dataset.cat));
+
+});
+
+
+
+nav.querySelectorAll('.del-cat-btn').forEach(btn => {
+
+btn.addEventListener('click', (e) => {
+
+e.stopPropagation();
+
+requestDeleteCategory(btn.dataset.delCat);
+
+});
+
+});
+
+}
+
+
+
+function requestDeleteCategory(targetId) {
+
+const catObj = categories.find(c => c.id === targetId);
+
+if (!catObj) return;
+
+const cardCount = siteData.filter(s => s.category === targetId).length;
+
+const extraMsg = cardCount > 0
+
+? ` This will also remove ${cardCount} placard${cardCount === 1 ? '' : 's'} inside it.`
+
+: '';
+
+
+
+openConfirmModal(
+
+`Delete "${catObj.label}" Category?`,
+
+`Remove the ${catObj.label} tab and shortcut hash (#${catObj.id})?${extraMsg}`,
+
+() => {
+
+categories = categories.filter(c => c.id !== targetId);
+
+siteData = siteData.filter(s => s.category !== targetId);
+
+saveCategories();
+
+saveSiteData();
+
+if (activeCategory === targetId) activeCategory = 'all';
+
+renderCategorySelectOptions();
+
+renderFooterHashTip();
+
+renderNav();
+
+renderDashboard();
+
+showToast(`Removed "${catObj.label}"`);
+
+}
+
+);
+
+}
+
+
+
+function requestDeleteCard(targetId) {
+
+const cardObj = siteData.find(s => s.id === targetId);
+
+if (!cardObj) return;
+
+openConfirmModal(
+
+`Delete "${cardObj.title}"?`,
+
+`Remove this placard from your dashboard? You can restore defaults anytime if needed.`,
+
+() => {
+
+siteData = siteData.filter(item => item.id !== targetId);
+
+saveSiteData();
+
+renderNav();
+
+renderDashboard();
+
+closeCardModal();
+
+showToast(`Removed "${cardObj.title}"`);
+
+}
+
+);
+
+}
+
+
+
+function renderDashboard() {
+
+const container = document.getElementById('dashboard-sections');
+
+const emptyState = document.getElementById('empty-state');
+
+const counterSummary = document.getElementById('card-counter-summary');
+
+
+
+const query = searchQuery.trim().toLowerCase();
+
+const visibleCategories = activeCategory === 'all'
+
+? categories.filter(c => c.id !== 'all')
+
+: categories.filter(c => c.id === activeCategory);
+
+
+
+let totalShown = 0;
+
+const sectionsHtml = visibleCategories.map(cat => {
+
+const items = siteData.filter(item => {
+
+if (item.category !== cat.id) return false;
+
+if (!query) return true;
+
+return (
+
+item.title.toLowerCase().includes(query) ||
+
+item.subtitle.toLowerCase().includes(query) ||
+
+item.url.toLowerCase().includes(query)
+
+);
+
+});
+
+
+
+if (items.length === 0) {
+
+// If viewing a newly created empty category directly, show a helpful prompt
+
+if (activeCategory === cat.id && !query) {
+
+return `
+
+<section aria-label="${escapeHtml(cat.label)}">
+
+<div class="category-banner mb-2.5 flex items-center justify-between px-3.5 py-2">
+
+<div class="flex items-center gap-2">
+
+<span class="text-sm">${escapeHtml(cat.icon)}</span>
+
+<h2 class="text-sm font-bold tracking-wide text-white">${escapeHtml(cat.label)}</h2>
+
+</div>
+
+<div class="flex items-center gap-2">
+
+<span class="rounded-full bg-emerald-400 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-950">0 Sites</span>
+
+<button
+
+type="button"
+
+data-banner-del-cat="${escapeHtml(cat.id)}"
+
+title="Delete ${escapeHtml(cat.label)} category"
+
+class="banner-del-cat-btn inline-flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-950/70 px-2 py-0.5 text-[11px] font-semibold text-rose-200 transition hover:bg-rose-700 hover:text-white"
+
+>
+
+<svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+
+</svg>
+
+<span>Delete Category</span>
+
+</button>
+
+</div>
+
+</div>
+
+<div class="rounded-2xl border border-dashed border-emerald-700/60 bg-[#0e1f16]/60 py-8 text-center">
+
+<p class="text-xs font-medium text-emerald-200">No placards in <strong>${escapeHtml(cat.label)}</strong> yet.</p>
+
+<button type="button" onclick="openCardModal()" class="mt-2.5 inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold text-emerald-950 hover:bg-emerald-400">
+
++ Add First Placard
+
+</button>
+
+</div>
+
+</section>
+
+`;
+
+}
+
+return '';
+
+}
+
+totalShown += items.length;
+
+
+
+const cardsHtml = items.map(item => {
+
+const domain = extractDomain(item.url);
+
+const initials = getInitials(item.title);
+
+const safeUrl = item.url.startsWith('http') ? item.url : 'https://' + item.url;
+
+const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`;
+
+const canDrag = !query;
+
+
+
+return `
+
+<div
+
+class="placard-wrapper group relative"
+
+data-card-id="${escapeHtml(item.id)}"
+
+data-card-cat="${escapeHtml(item.category)}"
+
+draggable="${canDrag ? 'true' : 'false'}"
+
+>
+
+<a
+
+href="${escapeHtml(safeUrl)}"
+
+target="_blank"
+
+rel="noopener noreferrer"
+
+draggable="false"
+
+class="placard-card flex h-[72px] items-center gap-3 px-3 py-2 no-underline"
+
+>
+
+<!-- Subtle Drag Handle Indicator (Appears on hover when reordering is active) -->
+
+${canDrag ? `
+
+<div
+
+title="Drag to reorder within ${escapeHtml(cat.label)}"
+
+class="drag-handle -ml-1.5 mr-[-4px] flex shrink-0 cursor-grab items-center text-slate-300 opacity-0 transition-opacity group-hover:opacity-100 active:cursor-grabbing ${isEditMode ? '!opacity-100 !text-emerald-600' : ''}"
+
+>
+
+<svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor">
+
+<circle cx="5.5" cy="3.5" r="1.25" />
+
+<circle cx="10.5" cy="3.5" r="1.25" />
+
+<circle cx="5.5" cy="8" r="1.25" />
+
+<circle cx="10.5" cy="8" r="1.25" />
+
+<circle cx="5.5" cy="12.5" r="1.25" />
+
+<circle cx="10.5" cy="12.5" r="1.25" />
+
+</svg>
+
+</div>
+
+` : ''}
+
+
+
+<!-- Left Color-Coded Brand Badge with Auto-Favicon + Monogram Fallback -->
+
+<div
+
+class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold tracking-tight text-white shadow-inner"
+
+style="background-color: ${escapeHtml(item.color || '#15803d')};"
+
+>
+
+<span class="monogram-text select-none">${escapeHtml(initials)}</span>
+
+<img
+
+src="${faviconUrl}"
+
+alt=""
+
+draggable="false"
+
+loading="lazy"
+
+onload="if(this.naturalWidth > 16){ this.classList.remove('hidden'); this.previousElementSibling.classList.add('hidden'); }"
+
+onerror="this.remove();"
+
+class="hidden h-7 w-7 rounded-md bg-white p-0.5 object-contain shadow-sm"
+
+/>
+
+</div>
+
+
+
+<!-- Right Text Stack (Compact Golf Scorecard Placard Style) -->
+
+<div class="min-w-0 flex-1">
+
+<div class="truncate text-[14px] font-bold leading-tight text-slate-900 group-hover:text-emerald-900">
+
+${escapeHtml(item.title)}
+
+</div>
+
+<div class="mt-0.5 truncate text-[11.5px] font-medium leading-tight text-slate-500">
+
+${escapeHtml(item.subtitle)}
+
+</div>
+
+<div class="mt-1 truncate text-[11px] font-semibold leading-tight text-teal-700">
+
+${escapeHtml(domain)}
+
+</div>
+
+</div>
+
+</a>
+
+
+
+<!-- Edit / Delete Controls (Visible when Edit Mode is active) -->
+
+<div class="${isEditMode ? 'flex' : 'hidden'} absolute right-2 top-1/2 -translate-y-1/2 items-center gap-1 rounded-lg bg-slate-900/90 p-1 shadow-md">
+
+<button
+
+type="button"
+
+data-edit-id="${escapeHtml(item.id)}"
+
+title="Edit card"
+
+class="edit-card-btn rounded p-1 text-emerald-300 hover:bg-slate-700 hover:text-white"
+
+>
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+
+</svg>
+
+</button>
+
+<button
+
+type="button"
+
+data-delete-id="${escapeHtml(item.id)}"
+
+title="Remove card"
+
+class="delete-card-btn rounded p-1 text-rose-300 hover:bg-rose-900/70 hover:text-white"
+
+>
+
+<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+
+</svg>
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}).join('');
+
+
+
+return `
+
+<section aria-label="${escapeHtml(cat.label)}">
+
+<!-- Scorecard-Style Section Header Pill -->
+
+<div class="category-banner mb-2.5 flex items-center justify-between px-3.5 py-2">
+
+<div class="flex items-center gap-2">
+
+<span class="text-sm">${cat.icon}</span>
+
+<h2 class="text-sm font-bold tracking-wide text-white">${escapeHtml(cat.label)}</h2>
+
+</div>
+
+<div class="flex items-center gap-2">
+
+<span class="rounded-full bg-emerald-400 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-950">
+
+${items.length} ${items.length === 1 ? 'Site' : 'Sites'}
+
+</span>
+
+<button
+
+type="button"
+
+data-banner-del-cat="${escapeHtml(cat.id)}"
+
+title="Delete ${escapeHtml(cat.label)} category"
+
+class="${isEditMode ? 'inline-flex' : 'hidden'} banner-del-cat-btn items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-950/80 px-2 py-0.5 text-[11px] font-semibold text-rose-200 transition hover:bg-rose-700 hover:text-white"
+
+>
+
+<svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+
+</svg>
+
+<span>Delete Category</span>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- Compact Multi-Column Grid (Fits ~20 placards on a Surface Pro screen) -->
+
+<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+${cardsHtml}
+
+</div>
+
+</section>
+
+`;
+
+}).join('');
+
+
+
+container.innerHTML = sectionsHtml;
+
+counterSummary.textContent = `Showing ${totalShown} of ${siteData.length} placards`;
+
+
+
+if (totalShown === 0 && sectionsHtml.trim() === '') {
+
+emptyState.classList.remove('hidden');
+
+} else {
+
+emptyState.classList.add('hidden');
+
+}
+
+
+
+// Bind Category Banner Delete handlers
+
+container.querySelectorAll('.banner-del-cat-btn').forEach(btn => {
+
+btn.addEventListener('click', (e) => {
+
+e.preventDefault();
+
+e.stopPropagation();
+
+requestDeleteCategory(btn.dataset.bannerDelCat);
+
+});
+
+});
+
+
+
+// Bind Edit & Delete handlers
+
+container.querySelectorAll('.edit-card-btn').forEach(btn => {
+
+btn.addEventListener('click', (e) => {
+
+e.preventDefault();
+
+e.stopPropagation();
+
+openCardModal(btn.dataset.editId);
+
+});
+
+});
+
+
+
+container.querySelectorAll('.delete-card-btn').forEach(btn => {
+
+btn.addEventListener('click', (e) => {
+
+e.preventDefault();
+
+e.stopPropagation();
+
+requestDeleteCard(btn.dataset.deleteId);
+
+});
+
+});
+
+
+
+// Bind Drag & Drop + Touch Reorder within the same category
+
+if (!query) {
+
+bindPlacardDragAndDrop(container);
+
+}
+
+}
+
+
+
+function reorderCardWithinCategory(sourceId, targetId) {
+
+if (!sourceId || !targetId || sourceId === targetId) return;
+
+const sourceIndex = siteData.findIndex(item => item.id === sourceId);
+
+const targetIndex = siteData.findIndex(item => item.id === targetId);
+
+if (sourceIndex === -1 || targetIndex === -1) return;
+
+if (siteData[sourceIndex].category !== siteData[targetIndex].category) return;
+
+
+
+const [movedItem] = siteData.splice(sourceIndex, 1);
+
+const updatedTargetIndex = siteData.findIndex(item => item.id === targetId);
+
+const insertIndex = sourceIndex < targetIndex ? updatedTargetIndex + 1 : updatedTargetIndex;
+
+siteData.splice(insertIndex, 0, movedItem);
+
+
+
+saveSiteData();
+
+renderDashboard();
+
+showToast('Card order updated');
+
+}
+
+
+
+function bindPlacardDragAndDrop(container) {
+
+const wrappers = container.querySelectorAll('.placard-wrapper');
+
+
+
+wrappers.forEach(wrapper => {
+
+// Desktop HTML5 Drag & Drop
+
+wrapper.addEventListener('dragstart', (e) => {
+
+draggedCardId = wrapper.dataset.cardId;
+
+draggedCardCategory = wrapper.dataset.cardCat;
+
+wrapper.classList.add('dragging');
+
+if (e.dataTransfer) {
+
+e.dataTransfer.effectAllowed = 'move';
+
+e.dataTransfer.setData('text/plain', draggedCardId);
+
+}
+
+});
+
+
+
+wrapper.addEventListener('dragend', () => {
+
+wrapper.classList.remove('dragging');
+
+container.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+
+draggedCardId = null;
+
+draggedCardCategory = null;
+
+});
+
+
+
+wrapper.addEventListener('dragover', (e) => {
+
+if (!draggedCardId || draggedCardId === wrapper.dataset.cardId) return;
+
+if (draggedCardCategory !== wrapper.dataset.cardCat) return;
+
+e.preventDefault();
+
+if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+
+wrapper.classList.add('drag-over');
+
+});
+
+
+
+wrapper.addEventListener('dragleave', () => {
+
+wrapper.classList.remove('drag-over');
+
+});
+
+
+
+wrapper.addEventListener('drop', (e) => {
+
+e.preventDefault();
+
+wrapper.classList.remove('drag-over');
+
+if (draggedCardId && draggedCardCategory === wrapper.dataset.cardCat) {
+
+reorderCardWithinCategory(draggedCardId, wrapper.dataset.cardId);
+
+}
+
+});
+
+
+
+// Surface Pro / Touchscreen Drag via Handle
+
+const handle = wrapper.querySelector('.drag-handle');
+
+if (handle) {
+
+let touchSourceId = null;
+
+let touchSourceCat = null;
+
+let lastHoverWrapper = null;
+
+
+
+handle.addEventListener('touchstart', (e) => {
+
+if (e.touches.length !== 1) return;
+
+e.preventDefault();
+
+touchSourceId = wrapper.dataset.cardId;
+
+touchSourceCat = wrapper.dataset.cardCat;
+
+wrapper.classList.add('dragging');
+
+}, { passive: false });
+
+
+
+handle.addEventListener('touchmove', (e) => {
+
+if (!touchSourceId || e.touches.length !== 1) return;
+
+e.preventDefault();
+
+const touch = e.touches[0];
+
+const elUnderFinger = document.elementFromPoint(touch.clientX, touch.clientY);
+
+const targetWrapper = elUnderFinger ? elUnderFinger.closest('.placard-wrapper') : null;
+
+
+
+if (lastHoverWrapper && lastHoverWrapper !== targetWrapper) {
+
+lastHoverWrapper.classList.remove('drag-over');
+
+lastHoverWrapper = null;
+
+}
+
+
+
+if (
+
+targetWrapper &&
+
+targetWrapper.dataset.cardId !== touchSourceId &&
+
+targetWrapper.dataset.cardCat === touchSourceCat
+
+) {
+
+targetWrapper.classList.add('drag-over');
+
+lastHoverWrapper = targetWrapper;
+
+}
+
+}, { passive: false });
+
+
+
+handle.addEventListener('touchend', () => {
+
+wrapper.classList.remove('dragging');
+
+if (lastHoverWrapper) {
+
+const targetId = lastHoverWrapper.dataset.cardId;
+
+lastHoverWrapper.classList.remove('drag-over');
+
+lastHoverWrapper = null;
+
+reorderCardWithinCategory(touchSourceId, targetId);
+
+}
+
+touchSourceId = null;
+
+touchSourceCat = null;
+
+});
+
+}
+
+});
+
+}
+
+
+
+// =========================================================================
+
+// 6. MODAL & FORM LOGIC (+ Add Card, Edit Card, Export for GitHub)
+
+// =========================================================================
+
+function renderColorSwatches(selectedColor) {
+
+const container = document.getElementById('color-swatches');
+
+container.innerHTML = BADGE_COLORS.map(hex => `
+
+<button
+
+type="button"
+
+data-color="${hex}"
+
+class="h-6 w-6 rounded-full border-2 transition ${
+
+hex.toLowerCase() === selectedColor.toLowerCase()
+
+? 'scale-110 border-white ring-2 ring-emerald-400'
+
+: 'border-transparent opacity-80 hover:opacity-100'
+
+}"
+
+style="background-color: ${hex};"
+
+></button>
+
+`).join('');
+
+
+
+container.querySelectorAll('button').forEach(btn => {
+
+btn.addEventListener('click', () => {
+
+document.getElementById('card-color').value = btn.dataset.color;
+
+renderColorSwatches(btn.dataset.color);
+
+});
+
+});
+
+}
+
+
+
+function openCardModal(editId = null) {
+
+renderCategorySelectOptions();
+
+const modal = document.getElementById('card-modal');
+
+const modalTitle = document.getElementById('modal-title');
+
+const idInput = document.getElementById('edit-card-id');
+
+const catInput = document.getElementById('card-category');
+
+const titleInput = document.getElementById('card-title');
+
+const subInput = document.getElementById('card-subtitle');
+
+const urlInput = document.getElementById('card-url');
+
+const colorInput = document.getElementById('card-color');
+
+const deleteBtn = document.getElementById('modal-delete-card-btn');
+
+
+
+if (editId) {
+
+const existing = siteData.find(item => item.id === editId);
+
+if (!existing) return;
+
+modalTitle.textContent = 'Edit Placard';
+
+idInput.value = existing.id;
+
+catInput.value = existing.category;
+
+titleInput.value = existing.title;
+
+subInput.value = existing.subtitle;
+
+urlInput.value = existing.url;
+
+colorInput.value = existing.color || '#15803d';
+
+deleteBtn.classList.remove('hidden');
+
+} else {
+
+modalTitle.textContent = 'Add New Placard';
+
+idInput.value = '';
+
+const fallbackCat = categories.find(c => c.id !== 'all')?.id || 'financial';
+
+catInput.value = activeCategory === 'all' ? fallbackCat : activeCategory;
+
+titleInput.value = '';
+
+subInput.value = '';
+
+urlInput.value = '';
+
+colorInput.value = '#15803d';
+
+deleteBtn.classList.add('hidden');
+
+}
+
+
+
+renderColorSwatches(colorInput.value);
+
+modal.classList.remove('hidden');
+
+modal.classList.add('flex');
+
+setTimeout(() => titleInput.focus(), 50);
+
+}
+
+
+
+function closeCardModal() {
+
+const modal = document.getElementById('card-modal');
+
+modal.classList.add('hidden');
+
+modal.classList.remove('flex');
+
+}
+
+
+
+let pendingConfirmAction = null;
+
+
+
+function openConfirmModal(title, message, onConfirm) {
+
+const modal = document.getElementById('confirm-modal');
+
+document.getElementById('confirm-modal-title').textContent = title;
+
+document.getElementById('confirm-modal-message').textContent = message;
+
+pendingConfirmAction = onConfirm;
+
+modal.classList.remove('hidden');
+
+modal.classList.add('flex');
+
+}
+
+
+
+function closeConfirmModal() {
+
+const modal = document.getElementById('confirm-modal');
+
+modal.classList.add('hidden');
+
+modal.classList.remove('flex');
+
+pendingConfirmAction = null;
+
+}
+
+
+
+function slugifyCategory(label) {
+
+return label
+
+.toLowerCase()
+
+.replace(/&/g, 'and')
+
+.replace(/[^a-z0-9]+/g, '-')
+
+.replace(/^-+|-+$/g, '') || 'category';
+
+}
+
+
+
+function renderIconSwatches(selectedIcon) {
+
+const container = document.getElementById('icon-swatches');
+
+container.innerHTML = CATEGORY_ICONS.map(icon => `
+
+<button
+
+type="button"
+
+data-icon="${icon}"
+
+class="flex h-8 w-8 items-center justify-center rounded-lg border text-base transition ${
+
+icon === selectedIcon
+
+? 'border-emerald-400 bg-emerald-500/30 scale-105'
+
+: 'border-emerald-800/80 bg-[#0d1c14] hover:border-emerald-600'
+
+}"
+
+>${icon}</button>
+
+`).join('');
+
+
+
+container.querySelectorAll('button').forEach(btn => {
+
+btn.addEventListener('click', () => {
+
+document.getElementById('new-cat-icon').value = btn.dataset.icon;
+
+renderIconSwatches(btn.dataset.icon);
+
+});
+
+});
+
+}
+
+
+
+function openCatModal() {
+
+const modal = document.getElementById('cat-modal');
+
+const labelInput = document.getElementById('new-cat-label');
+
+const iconInput = document.getElementById('new-cat-icon');
+
+const preview = document.getElementById('new-cat-hash-preview');
+
+
+
+labelInput.value = '';
+
+iconInput.value = '📁';
+
+preview.textContent = '#category';
+
+renderIconSwatches('📁');
+
+
+
+modal.classList.remove('hidden');
+
+modal.classList.add('flex');
+
+setTimeout(() => labelInput.focus(), 50);
+
+}
+
+
+
+function closeCatModal() {
+
+const modal = document.getElementById('cat-modal');
+
+modal.classList.add('hidden');
+
+modal.classList.remove('flex');
+
+}
+
+
+
+function openExportModal() {
+
+const modal = document.getElementById('export-modal');
+
+const codeArea = document.getElementById('export-code-area');
+
+const feedback = document.getElementById('copy-feedback');
+
+
+
+const formattedCats = JSON.stringify(categories, null, 6);
+
+const formattedSites = JSON.stringify(siteData, null, 6);
+
+codeArea.value = ` const DEFAULT_CATEGORIES = ${formattedCats};\n\n const DEFAULT_SITE_DATA = ${formattedSites};`;
+
+feedback.textContent = '';
+
+
+
+modal.classList.remove('hidden');
+
+modal.classList.add('flex');
+
+}
+
+
+
+function closeExportModal() {
+
+const modal = document.getElementById('export-modal');
+
+modal.classList.add('hidden');
+
+modal.classList.remove('flex');
+
+}
+
+
+
+// =========================================================================
+
+// 7. EVENT LISTENERS & INITIALIZATION
+
+// =========================================================================
+
+document.getElementById('card-form').addEventListener('submit', (e) => {
+
+e.preventDefault();
+
+const editId = document.getElementById('edit-card-id').value.trim();
+
+const category = document.getElementById('card-category').value;
+
+const title = document.getElementById('card-title').value.trim();
+
+const subtitle = document.getElementById('card-subtitle').value.trim();
+
+let url = document.getElementById('card-url').value.trim();
+
+const color = document.getElementById('card-color').value;
+
+
+
+if (!/^https?:\/\//i.test(url)) {
+
+url = 'https://' + url;
+
+}
+
+
+
+if (editId) {
+
+const idx = siteData.findIndex(item => item.id === editId);
+
+if (idx !== -1) {
+
+siteData[idx] = { ...siteData[idx], category, title, subtitle, url, color };
+
+}
+
+showToast('Placard updated');
+
+} else {
+
+siteData.push({
+
+id: 'custom-' + Date.now(),
+
+category,
+
+title,
+
+subtitle,
+
+url,
+
+color
+
+});
+
+showToast('New placard added');
+
+}
+
+
+
+saveSiteData();
+
+renderNav();
+
+renderDashboard();
+
+closeCardModal();
+
+});
+
+
+
+// Live hash preview & submit for + Category Modal
+
+document.getElementById('new-cat-label').addEventListener('input', (e) => {
+
+const slug = slugifyCategory(e.target.value);
+
+document.getElementById('new-cat-hash-preview').textContent = '#' + slug;
+
+});
+
+
+
+document.getElementById('cat-form').addEventListener('submit', (e) => {
+
+e.preventDefault();
+
+const label = document.getElementById('new-cat-label').value.trim();
+
+const icon = document.getElementById('new-cat-icon').value.trim() || '📁';
+
+if (!label) return;
+
+
+
+let baseId = slugifyCategory(label);
+
+let uniqueId = baseId;
+
+let counter = 2;
+
+while (categories.some(c => c.id === uniqueId)) {
+
+uniqueId = `${baseId}-${counter++}`;
+
+}
+
+
+
+categories.push({ id: uniqueId, label, icon });
+
+saveCategories();
+
+renderCategorySelectOptions();
+
+renderFooterHashTip();
+
+setCategory(uniqueId);
+
+closeCatModal();
+
+showToast(`Category "${label}" (#${uniqueId}) created`);
+
+});
+
+
+
+// Search Input & "/" Keyboard Shortcut
+
+const searchInput = document.getElementById('search-input');
+
+const clearSearchBtn = document.getElementById('clear-search-btn');
+
+
+
+searchInput.addEventListener('input', (e) => {
+
+searchQuery = e.target.value;
+
+clearSearchBtn.classList.toggle('hidden', !searchQuery);
+
+renderDashboard();
+
+});
+
+
+
+clearSearchBtn.addEventListener('click', () => {
+
+searchQuery = '';
+
+searchInput.value = '';
+
+clearSearchBtn.classList.add('hidden');
+
+renderDashboard();
+
+searchInput.focus();
+
+});
+
+
+
+document.addEventListener('keydown', (e) => {
+
+if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+
+e.preventDefault();
+
+searchInput.focus();
+
+} else if (e.key === 'Escape') {
+
+closeCardModal();
+
+closeCatModal();
+
+closeExportModal();
+
+closeConfirmModal();
+
+}
+
+});
+
+
+
+// Edit Mode Toggle
+
+document.getElementById('toggle-edit-btn').addEventListener('click', () => {
+
+isEditMode = !isEditMode;
+
+const btn = document.getElementById('toggle-edit-btn');
+
+const label = document.getElementById('edit-btn-label');
+
+if (isEditMode) {
+
+btn.classList.add('border-amber-400', 'bg-amber-500/20', 'text-amber-200');
+
+label.textContent = 'Done';
+
+} else {
+
+btn.classList.remove('border-amber-400', 'bg-amber-500/20', 'text-amber-200');
+
+label.textContent = 'Edit';
+
+}
+
+renderNav();
+
+renderDashboard();
+
+});
+
+
+
+// Modal Triggers
+
+document.getElementById('open-add-modal-btn').addEventListener('click', () => openCardModal());
+
+document.getElementById('close-card-modal-btn').addEventListener('click', closeCardModal);
+
+document.getElementById('cancel-card-modal-btn').addEventListener('click', closeCardModal);
+
+document.getElementById('modal-delete-card-btn').addEventListener('click', () => {
+
+const editId = document.getElementById('edit-card-id').value.trim();
+
+if (editId) requestDeleteCard(editId);
+
+});
+
+
+
+document.getElementById('open-cat-modal-btn').addEventListener('click', openCatModal);
+
+document.getElementById('close-cat-modal-btn').addEventListener('click', closeCatModal);
+
+document.getElementById('cancel-cat-modal-btn').addEventListener('click', closeCatModal);
+
+
+
+document.getElementById('open-export-modal-btn').addEventListener('click', openExportModal);
+
+document.getElementById('banner-export-btn').addEventListener('click', openExportModal);
+
+document.getElementById('close-export-modal-btn').addEventListener('click', closeExportModal);
+
+document.getElementById('done-export-modal-btn').addEventListener('click', closeExportModal);
+
+
+
+// Save Sync File to "Desktop Shortcut Project" folder
+
+document.getElementById('save-sync-file-btn').addEventListener('click', async () => {
+
+const payload = JSON.stringify({
+
+exportedAt: new Date().toISOString(),
+
+categories,
+
+siteData
+
+}, null, 2);
+
+
+
+// Use Chrome's native Save File Picker when supported (lets you pick Desktop Shortcut Project directly)
+
+if (window.showSaveFilePicker) {
+
+try {
+
+const handle = await window.showSaveFilePicker({
+
+suggestedName: 'launchpad-sync.json',
+
+types: [{
+
+description: 'Launchpad Sync File',
+
+accept: { 'application/json': ['.json', '.txt'] }
+
+}]
+
+});
+
+const writable = await handle.createWritable();
+
+await writable.write(payload);
+
+await writable.close();
+
+document.getElementById('copy-feedback').textContent = 'Saved launchpad-sync.json to folder!';
+
+showToast('Sync file saved to folder!');
+
+return;
+
+} catch (err) {
+
+if (err.name === 'AbortError') return; // User closed picker
+
+// Fall back to standard download if blocked in sandboxed iframe
+
+}
+
+}
+
+
+
+const blob = new Blob([payload], { type: 'application/json' });
+
+const url = URL.createObjectURL(blob);
+
+const a = document.createElement('a');
+
+a.href = url;
+
+a.download = 'launchpad-sync.json';
+
+document.body.appendChild(a);
+
+a.click();
+
+document.body.removeChild(a);
+
+URL.revokeObjectURL(url);
+
+document.getElementById('copy-feedback').textContent = 'Downloaded launchpad-sync.json!';
+
+showToast('Sync file downloaded!');
+
+});
+
+
+
+// Load Sync File on Desktop
+
+const syncFileInput = document.getElementById('sync-file-input');
+
+document.getElementById('load-sync-file-btn').addEventListener('click', () => {
+
+syncFileInput.value = '';
+
+syncFileInput.click();
+
+});
+
+
+
+syncFileInput.addEventListener('change', (e) => {
+
+const file = e.target.files && e.target.files[0];
+
+if (!file) return;
+
+const reader = new FileReader();
+
+reader.onload = (ev) => {
+
+try {
+
+const parsed = JSON.parse(ev.target.result);
+
+if (!Array.isArray(parsed.categories) || !Array.isArray(parsed.siteData)) {
+
+throw new Error('Invalid sync file format');
+
+}
+
+categories = parsed.categories;
+
+siteData = parsed.siteData;
+
+saveCategories();
+
+saveSiteData();
+
+activeCategory = 'all';
+
+renderCategorySelectOptions();
+
+renderFooterHashTip();
+
+renderNav();
+
+renderDashboard();
+
+closeExportModal();
+
+showToast(`Loaded ${siteData.length} cards from sync file!`);
+
+} catch (err) {
+
+document.getElementById('copy-feedback').textContent = 'Could not read sync file—check format.';
+
+}
+
+};
+
+reader.readAsText(file);
+
+});
+
+
+
+document.getElementById('copy-export-code-btn').addEventListener('click', () => {
+
+const codeArea = document.getElementById('export-code-area');
+
+codeArea.select();
+
+codeArea.setSelectionRange(0, 99999);
+
+try {
+
+document.execCommand('copy');
+
+document.getElementById('copy-feedback').textContent = 'Copied to clipboard!';
+
+showToast('Config copied for GitHub!');
+
+} catch (err) {
+
+document.getElementById('copy-feedback').textContent = 'Press Ctrl+C to copy';
+
+}
+
+});
+
+
+
+document.getElementById('cancel-confirm-btn').addEventListener('click', closeConfirmModal);
+
+document.getElementById('accept-confirm-btn').addEventListener('click', () => {
+
+if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+
+closeConfirmModal();
+
+});
+
+
+
+// Reset Local Changes
+
+document.getElementById('reset-local-btn').addEventListener('click', () => {
+
+localStorage.removeItem(STORAGE_KEY);
+
+localStorage.removeItem(CATEGORIES_STORAGE_KEY);
+
+categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+
+siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+
+activeCategory = 'all';
+
+updateLocalBannerVisibility();
+
+renderCategorySelectOptions();
+
+renderFooterHashTip();
+
+renderNav();
+
+renderDashboard();
+
+showToast('Reset to default categories & cards');
+
+});
+
+
+
+document.getElementById('empty-reset-btn').addEventListener('click', () => {
+
+searchQuery = '';
+
+searchInput.value = '';
+
+clearSearchBtn.classList.add('hidden');
+
+setCategory('all');
+
+});
+
+
+
+// Initial Boot
+
+updateLocalBannerVisibility();
+
+renderCategorySelectOptions();
+
+renderFooterHashTip();
+
+renderNav();
+
+renderDashboard();
+
+</script>
+
+</body>
+
+</html>
+
+Your updated HTML file is ready
+
+HTML icon
+index
+ HTML 
+I have added a clean × (Dismiss) button directly to the right end of that amber local-changes banner inside your complete index.html file—preserving your My Business's category, your Redbubble placard, and every existing feature intact.
+
+What Was Added
+One-Click Dismiss (×): Clicking the × button next to Reset to Default hides the amber banner immediately so it stays out of your way after you finish syncing via your JSON file.
+
+Smart Reappearance: If you make any brand-new edits later (like adding a new card or dragging placards into a new order), the banner automatically reappears as a reminder to save a fresh backup, and you can dismiss it again anytime.
+
+Easiest Way to Put This Into GitHub (No Copy-Paste Needed)
+Instead of editing lines inside GitHub's text box:
+
+Download the index.html file attached above to your computer.
+
+Open your repository on GitHub ([github.com/mberggren241/Launchpad](https://github.com/mberggren241/Launchpad)).
+
+Click Add file → Upload files, drag your downloaded index.html right onto the upload box (GitHub will automatically overwrite the existing index.html), and click the green Commit changes button.
+
+Wait ~30–45 seconds for GitHub Pages to publish, then press Ctrl + Shift + R on your Launchpad page.
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Analyzing
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -186,6 +6724,11 @@
         </button>
         <button id="reset-local-btn" type="button" class="rounded-md px-2 py-1 text-amber-300/80 hover:bg-amber-900/50 hover:text-amber-100">
           Reset to Default
+        </button>
+        <button id="dismiss-banner-btn" type="button" title="Dismiss notice" class="rounded-md p-1 text-amber-300/80 hover:bg-amber-900/50 hover:text-amber-100">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+          </svg>
         </button>
       </div>
     </div>
@@ -618,7 +7161,8 @@
             "color": "#1d4ed8"
       }
 ];
-       const BADGE_COLORS = [
+
+    const BADGE_COLORS = [
       '#15803d', '#047857', '#0f766e', '#0369a1',
       '#1d4ed8', '#6d28d9', '#881337', '#b91c1c',
       '#ea580c', '#d97706', '#334155', '#1e293b'
@@ -640,6 +7184,7 @@
     let activeCategory = getCategoryFromHash();
     let searchQuery = '';
     let isEditMode = false;
+    let isBannerDismissed = false;
     let draggedCardId = null;
     let draggedCardCategory = null;
 
@@ -659,6 +7204,7 @@
     function saveCategories() {
       try {
         localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(categories));
+        isBannerDismissed = false;
         updateLocalBannerVisibility();
       } catch (e) {
         console.warn('Could not write categories to localStorage:', e);
@@ -681,6 +7227,7 @@
     function saveSiteData() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+        isBannerDismissed = false;
         updateLocalBannerVisibility();
       } catch (e) {
         console.warn('Could not write localStorage:', e);
@@ -696,7 +7243,7 @@
 
     function updateLocalBannerVisibility() {
       const banner = document.getElementById('local-changes-banner');
-      if (hasLocalModifications()) {
+      if (hasLocalModifications() && !isBannerDismissed) {
         banner.classList.remove('hidden');
         banner.classList.add('flex');
       } else {
@@ -1381,7 +7928,9 @@
 
       const formattedCats = JSON.stringify(categories, null, 6);
       const formattedSites = JSON.stringify(siteData, null, 6);
-      codeArea.value = `    const DEFAULT_CATEGORIES = ${formattedCats};\n\n    const DEFAULT_SITE_DATA = ${formattedSites};`;
+      codeArea.value = `    const DEFAULT_CATEGORIES = ${formattedCats};
+
+    const DEFAULT_SITE_DATA = ${formattedSites};`;
       feedback.textContent = '';
 
       modal.classList.remove('hidden');
@@ -1623,6 +8172,12 @@
       closeConfirmModal();
     });
 
+    // Dismiss Banner
+    document.getElementById('dismiss-banner-btn').addEventListener('click', () => {
+      isBannerDismissed = true;
+      updateLocalBannerVisibility();
+    });
+
     // Reset Local Changes
     document.getElementById('reset-local-btn').addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
@@ -1630,6 +8185,7 @@
       categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
       siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
       activeCategory = 'all';
+      isBannerDismissed = false;
       updateLocalBannerVisibility();
       renderCategorySelectOptions();
       renderFooterHashTip();
@@ -1654,3 +8210,5 @@
   </script>
 </body>
 </html>
+index.html
+Displaying index.html.
